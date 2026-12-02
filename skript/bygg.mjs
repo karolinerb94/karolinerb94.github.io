@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 
 const UT = "_site";
 const KILDE = "fra-fellesfag";
-const NAVN = "FFsamarbeid";
+const NAVN = "Fellesfag Karoline";
 const SKJUL = new Set(["oppdrag/testoppdrag.html"]);
 const TYPER = { ".html": "Opplegg", ".pdf": "PDF", ".docx": "Word", ".pptx": "PowerPoint" };
 const VERSJON = Date.now();
