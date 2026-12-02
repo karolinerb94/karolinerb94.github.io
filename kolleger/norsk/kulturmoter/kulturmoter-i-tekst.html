@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kulturmøter i tekst – Fellesfag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* Layout: arbeidsrom – smal ukenavigasjon som en «kobling» med kobberleder til venstre, arbeidsflate til høyre; på mobil blir navigasjonen en vannrett rad. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#17202c; --muted:#5a6575; --line:#d8dee7;
+  --copper:#b0602a; --copper-soft:#f6e7dc; --blue:#2d5a87; --blue-soft:#e3ecf5; --ok:#2e7d4f; --ok-soft:#e1f1e7;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --surface:#18202a; --ink:#e7ecf2; --muted:#9aa6b5; --line:#2b3644;
+  --copper:#e08d52; --copper-soft:#3a2617; --blue:#86b2dc; --blue-soft:#1c2b3b; --ok:#6fcf97; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --surface:#18202a; --ink:#e7ecf2; --muted:#9aa6b5; --line:#2b3644;
+  --copper:#e08d52; --copper-soft:#3a2617; --blue:#86b2dc; --blue-soft:#1c2b3b; --ok:#6fcf97; --ok-soft:#173326; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:700}
+h2{font-size:1.6rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+a{color:var(--blue)}
+.back{font-size:.9rem;font-weight:600;text-decoration:none;margin-bottom:4px}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);font-weight:700}
+header.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.top .titles{display:grid;gap:4px;min-width:0}
+.top .sub{color:var(--muted);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.name{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.95rem}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+label.name input{width:190px}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;font-weight:600}
+button.primary{background:var(--copper);border-color:var(--copper);color:#fff}
+:root[data-theme="dark"] button.primary{color:#1a0e05}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#1a0e05}}
+button:hover{filter:brightness(1.05)}
+.status{font-size:.9rem;color:var(--muted);min-height:1.2em}
+
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+nav.path{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:grid;gap:2px}
+nav.path a{position:relative;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:8px 8px 8px 0;border-radius:8px}
+nav.path a .node{width:34px;height:34px;border-radius:50%;border:2px solid var(--copper);background:var(--surface);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:.95rem;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+nav.path a.done .node{background:var(--copper);color:var(--surface)}
+nav.path a.special .node{border-color:var(--blue);color:var(--blue)}
+nav.path a::before{content:"";position:absolute;left:16px;top:-6px;bottom:-6px;width:2px;background:var(--copper);opacity:.45}
+nav.path a:first-child::before{top:50%}
+nav.path a:last-child::before{bottom:50%}
+nav.path a .lbl{display:grid;line-height:1.25;min-width:0}
+nav.path a .lbl small{color:var(--muted);font-size:.8rem}
+nav.path a[aria-current="page"]{background:var(--copper-soft)}
+nav.path a .bar{height:4px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+nav.path a .bar i{display:block;height:100%;background:var(--copper)}
+
+main{min-width:0}
+.view{display:grid;gap:22px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;gap:14px;min-width:0}
+.lead{font-size:1.08rem;max-width:68ch;margin:0}
+.texts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.textcard{border-left:3px solid var(--blue);padding:4px 0 4px 12px;display:grid;gap:4px;align-content:start}
+.author{display:flex;gap:10px;align-items:center}
+.author img{width:48px;height:60px;object-fit:cover;border-radius:6px;flex:none}
+.author-t{display:grid;gap:2px;min-width:0}
+.art{line-height:0;border-radius:10px;overflow:hidden;margin-bottom:4px;max-width:420px}
+.art svg,.fig svg{width:100%;height:auto;display:block}
+.fig{max-width:720px;background:#fff;border-radius:10px;padding:10px;overflow-x:auto}
+.textcard b{font-family:var(--display)}
+.textcard span{color:var(--muted);font-size:.92rem}
+.task{display:grid;gap:6px}
+.task > label,.task > .q{font-weight:600}
+.task .help{color:var(--muted);font-size:.92rem;margin:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:500}
+.choices input:checked + span{font-weight:700;color:var(--copper)}
+.note{background:var(--blue-soft);border-radius:8px;padding:10px 14px;font-size:.95rem}
+.paste{border:2px dashed var(--line);border-radius:8px;padding:12px 14px;color:var(--muted);font-size:.95rem}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;background:var(--blue-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.tips ul{margin:4px 0 0;padding-left:1.2em;display:grid;gap:3px}
+.tips > div{min-width:0}
+.poem{white-space:pre-line;font-family:var(--display);font-size:1.05rem;line-height:1.7;border-left:3px solid var(--copper);padding-left:16px;max-width:60ch}
+.help{color:var(--muted);font-size:.92rem;margin:0}
+ol.okter{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.okter li{background:var(--copper-soft);border-radius:8px;padding:8px 12px}
+ol.okter b{color:var(--copper);font-family:var(--display);margin-right:4px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.plan .day{display:grid;gap:4px;background:var(--copper-soft);border-radius:8px;padding:12px 14px;min-width:0}
+.plan ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.venn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.venn .task > label{font-size:.95rem}
+@media (max-width:640px){.venn{grid-template-columns:1fr}}
+
+.week-head{display:grid;gap:6px}
+.week-head .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--copper-soft);color:var(--copper)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pager a{font-weight:600;text-decoration:none}
+
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ocard{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--surface)}
+.ocard:hover{border-color:var(--copper)}
+.ocard .n{font-family:var(--display);font-weight:700;color:var(--copper);font-size:.9rem}
+.ocard b{font-family:var(--display);font-size:1.05rem}
+.ocard small{color:var(--muted)}
+ul.goals{margin:0;padding-left:1.2em;display:grid;gap:6px;max-width:70ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.vcard{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:4px}
+.vcard b{font-family:var(--display)}
+.vcard em{color:var(--muted);font-size:.92rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--display);font-size:.9rem}
+
+.quiz{display:grid;gap:12px}
+.qitem{display:grid;gap:6px}
+.qitem .fb{font-size:.9rem;font-weight:600}
+.qitem .fb.right{color:var(--ok)} .qitem .fb.wrong{color:var(--copper)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.path{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}
+  nav.path a{grid-template-columns:auto;padding:6px}
+  nav.path a .lbl,nav.path a::before{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="titles">
+      <a class="back" href="../../../index.html#/norsk/kulturmoter">← Kulturmøter</a>
+      <span class="eyebrow">Norsk Vg2 elektro · prosjekt</span>
+      <h1>Kulturmøter i tekst</h1>
+      <p class="sub">Virkemidler i lyrikk, prosa og drama – arbeidshefte for uke 47–51</p>
+    </div>
+    <div class="tools">
+      <label class="name" for="studentName">Navn <input type="text" id="studentName" autocomplete="name" placeholder="Skriv navnet ditt"></label>
+      <button class="primary" id="pdfAll" type="button">Last ned PDF</button>
+      <button id="pdfWeek" type="button">PDF av denne uka</button>
+      <button id="pdfBlank" type="button" title="Tomt hefte med skrivelinjer">Tomt hefte (PDF)</button>
+      <button id="copyWeek" type="button" title="Kopier svarene fra denne uka, f.eks. til OneNote">Kopier ukas svar</button>
+      <button id="copyAll" type="button" title="Kopier alle svarene som tekst">Kopier alle svar</button>
+    </div>
+  </header>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div id="copyBox" class="panel" hidden style="margin-bottom:20px">
+    <label for="copyText"><b>Svarene dine som tekst</b></label>
+    <p class="help" style="margin:0;color:var(--muted)">Teksten er merket. Kopier den med Ctrl + C (Cmd + C på Mac) og lim inn i OneNote.</p>
+    <textarea id="copyText" rows="8" readonly></textarea>
+    <div><button id="copyClose" type="button">Lukk</button></div>
+  </div>
+
+  <div class="layout">
+    <nav class="path" id="nav" aria-label="Læringssti"></nav>
+    <main id="main"></main>
+  </div>
+</div>
+
+<script>
+/* ---------- Innhold ---------- */
+const GOALS = [
+  "Du skal kunne identifisere og analysere virkemidler i lyriske tekster, noveller, dramatiske tekster og utdrag fra romaner, med særlig fokus på hvordan kulturmøter fremstilles.",
+  "Du skal lære å sammenligne to tekster med tanke på tema, virkemidler (språk, form, perspektiv, symboler etc.), og hvordan kulturmøte skaper konflikt, endring eller dialog.",
+  "Du skal reflektere over kulturell identitet, møtet mellom kulturer, og hvordan litteratur og musikk kan belyse temaet på ulike måter.",
+  "Du skal kunne delta i en faglig samtale: lytte, spørre, følge opp og begrunne med eksempler fra teksten."
+];
+
+const PASTE_SONG = "Sangteksten får du av læreren eller finner i en strømmetjeneste. Les den først uten musikk.";
+const PASTE_BOOK = "Utdraget får du av læreren. Noter sidetall når du siterer.";
+
+const SUM_JUL = "Det er julaften og voldsom snøstorm i skogen Tiveden i Sverige. Gamle-Jakob, en gammel jødisk handelsmann, er på vei til bygda med varer til jul. I stormen finner han et lite barn som nesten har frosset i hjel. Han svøper barnet inn i frakken og varmer det mot brystet. Til slutt kommer han fram til en hytte, men mannen og kona nekter å slippe ham inn fordi han er jøde. Jakob segner om i snøen. Neste morgen finner foreldrene ham død utenfor døra med barnet inntil seg – det er deres egen datter, Margrethe, og hun er også død. Foreldrene forstår at det var deres egen grusomhet som drepte barnet. Poenget: Jøden de avviser, er den eneste som handler kristent.";
+const SUM_TV = "En gammel los bor alene på den ytterste øya utenfor Grimstad. Som ung hadde Terje kone og datter. Under Napoleonskrigene stengte engelske skip kysten, og i 1809 var det sult. Terje ror alene til Danmark for å hente korn, men på vei hjem blir han tatt av et engelsk krigsskip. Den unge offiseren hører ikke på bønnene hans. Terje sitter fem år i fangenskap, og da han kommer hjem i 1814, er kona og datteren døde. Mange år senere er Terje los. En stormfull natt redder han en engelsk yacht – og om bord er den samme engelskmannen, nå en lord, med kona og barnet sitt. Nå har Terje makten. Han minner lorden om alt han har mistet, men velger å skåne dem: «Men nu er det over; vi To er kvit.» Diktet slutter ved Terjes grav ved Fjære kirke.";
+const WEEKS = [
+ {n:47, focus:"Oppstart og lyrikk", title:"Kulturmøter og to dikt om den fremmede",
+  lead:"Vi finner ut hva et kulturmøte kan være, lærer de viktigste virkemidlene og bruker dem på to fortellende dikt fra 1800-tallet. Bruk virkemiddelkortene i verktøykassa.",
+  texts:[{t:"«The danger of a single story»", m:"TED-foredrag, Chimamanda Ngozi Adichie, 2009", href:"https://www.ted.com/talks/chimamanda_ngozi_adichie_the_danger_of_a_single_story"},{t:"«Juleaftenen» (fra Jøden)", m:"Henrik Wergeland, 1842 – diktet får du av læreren", href:"https://www.dokpro.uio.no/wergeland/WI3/WI3012.html"},{t:"«Terje Vigen» (utdrag)", m:"Henrik Ibsen, 1862"}],
+  paste:"Diktene får du av læreren (vedlegg 6 og 7).", quiz:true,
+  plan:[{items:["Oppstart: prosjekt, læringsmål og vurdering. Skriv om et kulturmøte du har opplevd.","Adichies TED-foredrag og samtale: Hva er et kulturmøte?","Virkemidler: quiz og analysemodellen P-E-F.","«Juleaftenen»: kontrast og vendepunkt.","«Terje Vigen» og sammenligning av diktene."]}],
+  sections:[
+   {h:"Før foredraget", tasks:[
+     {id:"u1-erfaring", type:"text", q:"Skriv om et kulturmøte du har opplevd – på skolen, i fritida, i læreverkstedet eller på praksisplassen.", help:"Hva skjedde? Hvem møttes? Hva lærte du?"}]},
+   {h:"Etter foredraget", tasks:[
+     {id:"u1-single", type:"text", q:"Hva mener Adichie med «faren ved én enkelt historie»? Gi et eksempel fra din egen hverdag."},
+     {id:"u1-exit", type:"text", q:"Exit-lapp: Skriv tre ting et kulturmøte kan være.", rows:3}]},
+   {h:"«Juleaftenen» · Før lesing", summary:SUM_JUL, tasks:[
+     {id:"u2-jul-for1", type:"text", q:"Hva vet du om hvordan jøder har blitt behandlet i Norge og Europa?", rows:3},
+     {id:"u2-jul-for2", type:"text", q:"Hva betyr det å ha fordommer? Gi et eksempel.", rows:3}]},
+   {h:"«Juleaftenen» · Under lesing", tasks:[
+     {id:"u2-jul-under1", type:"text", q:"Skriv ned ord som beskriver uværet, og ord som beskriver varme og omsorg.", help:"Ordliste (gammel rettskriving): Juul = jul · Veir = vær · Aander = ånder · hiin = den (hin) · aa = å"},
+     {id:"u2-jul-under2", type:"text", q:"Noter hvem som handler godt, og hvem som handler dårlig.", rows:3}]},
+   {h:"«Juleaftenen» · Etter lesing", tasks:[
+     {id:"u2-jul-avvist", type:"text", q:"Hvorfor blir Gamle-Jakob avvist ved døra? Hva sier det om holdningene i samfunnet?"},
+     {id:"u2-jul-kontrast", type:"text", q:"Finn kontraster i diktet (kulde–varme, ute–inne, fordom–handling). Hvilken effekt har de?", help:"Bruk P-E-F: pek på virkemiddelet – gi et eksempel – forklar effekten."},
+     {id:"u2-jul-slutt", type:"text", q:"Hvordan bruker Wergeland slutten og vendepunktet til å påvirke leseren?"},
+     {id:"u2-endre", type:"text", q:"Diktet ble skrevet for å endre en lov. Kan et dikt eller en sang endre samfunnet? Gi et eksempel fra i dag.", rows:3}]},
+   {h:"«Terje Vigen» · Før lesing", summary:SUM_TV, tasks:[
+     {id:"u2-tv-for1", type:"text", q:"Hva vet du om Norge under Napoleonskrigene (1807–1814), da det var hungersnød og blokade?", rows:3},
+     {id:"u2-tv-for2", type:"text", q:"Har du opplevd at noen du var sint på, viste seg å være annerledes enn du trodde?", rows:3}]},
+   {h:"«Terje Vigen» · Under lesing", fig:"terjetid", tasks:[
+     {id:"u2-tv-natur", type:"text", q:"Skriv ned ord som beskriver havet og været. Hvordan speiler naturen Terjes følelser?", help:"Ordliste: los = en som leder skip trygt inn til land · blokade = sperring av havner · korvett = lite krigsskip · lord = engelsk adelsmann"},
+     {id:"u2-tv-beskrevet", type:"text", q:"Noter hvordan Terje og engelskmannen blir beskrevet.", rows:3}]},
+   {h:"«Terje Vigen» · Etter lesing", tasks:[
+     {id:"u2-tv-tilgi", type:"text", q:"Hvorfor velger Terje å tilgi? Hva får ham til å snu?"},
+     {id:"u2-tv-makt", type:"text", q:"Hvem har makt i det første møtet mellom Terje og engelskmannen, og hvem har den i det andre? Hva betyr det for fortellingen?"},
+     {id:"u2-tv-kontrast", type:"text", q:"Finn kontraster (rik–fattig, fiende–venn, storm–ro) og forklar effekten med P-E-F."},
+     {id:"u2-tv-rim", type:"text", q:"Hvordan bidrar rim og rytme (balladeformen) til fortellingen?", rows:3}]},
+   {h:"Sammenlign diktene", tasks:[
+     {id:"u2-sammenlign", type:"text", q:"Begge diktene har en storm og et valg om å hjelpe en fremmed. Sammenlign valgene som blir tatt. Skaper møtet konflikt, endring eller dialog?"},
+     {id:"u2-pavirke", type:"text", q:"Hvordan prøver Wergeland og Ibsen å påvirke leseren? Hvilke virkemidler bruker de?"}]}
+  ]},
+ {n:48, focus:"Sang og roman", title:"Karpe og «Da vi var yngre»",
+  lead:"Sangtekster er lyrikk med musikk: vi leser tekstene først og lytter etterpå. Så leser vi utdrag fra en roman der språket selv er et viktig virkemiddel.",
+  texts:[{t:"«Påfugl»", m:"Karpe feat. Yosef Wolde-Mariam, 2012"},{t:"«Baraf/Fairuz»", m:"Karpe med Jonas Benyoub, Emilie Nicolas og Harpreet Bansal, 2022"},{t:"Da vi var yngre (utdrag)", m:"Roman, Oliver Lovrenski, 2023"}],
+  paste:"Sangtekstene og romanutdraget får du av læreren (vedlegg 1–3).",
+  plan:[{items:["«Påfugl»: les, lytt og analyser.","«Baraf/Fairuz»: les, lytt og analyser.","Ekspertgrupper og første gruppesamtale: sammenlign sangene.","«Da vi var yngre»: form og språk.","«Da vi var yngre»: kulturmøtene i tekstbitene – og koblingen til Karpe."]}],
+  sections:[
+   {h:"«Påfugl» · Før lytting", tasks:[
+     {id:"u3-pafugl-ord", type:"text", q:"Hva forbinder du med en påfugl? Skriv tre ord.", rows:2},
+     {id:"u3-fjaer", type:"text", q:"Hva betyr det å «vise fram fjærene»?", rows:2}]},
+   {h:"«Påfugl» · Under lytting", tasks:[
+     {id:"u3-noter", type:"text", q:"Les teksten først uten musikk. Skriv ned ord og bilder som skiller seg ut."},
+     {id:"u3-musikk", type:"text", q:"Lytt til sangen. Noter hvor stemmen, beaten eller refrenget forsterker teksten."}]},
+   {h:"«Påfugl» · Etter lytting", tasks:[
+     {id:"u3-symbol", type:"text", q:"Refrenget gjentar «jeg er en påfugl», mens verset beskriver grå betong, sørpe og tåke. Hvilken kontrast skaper det, og hva kan påfuglen være et symbol på?"},
+     {id:"u3-kraker", type:"text", q:"Teksten snakker om «kråker» som «leker påfugler». Hvem er kråkene, og hva betyr det å «leke påfugl»?"},
+     {id:"u3-vi-de", type:"text", q:"«Jeg var alltid litt for hvit for mine men litt for svart for dem.» Hvordan beskriver teksten det å stå mellom to grupper? Finn flere eksempler (broa, gråsonen)."},
+     {id:"u3-farger", type:"text", q:"Farger går igjen: grå, svart, hvit, regnbuen, fargekart. Velg to og forklar hva de står for med P-E-F."},
+     {id:"u3-foreldre", type:"text", q:"Hvordan beskrives forholdet mellom foreldrene, «mamma» og fortelleren? Hva sier det om identitet og tilhørighet?"},
+     {id:"u3-smalt", type:"text", q:"Hva kan linjene om «grå kuler», «de på første rad er overlevende» og «timen etter at det smalt» vise til? Hvordan endrer det måten vi leser sangen på?"},
+     {id:"u3-lillebror", type:"text", q:"Hvorfor tror du teksten slutter med lillebror? Hva vil fortelleren gi videre?"},
+     {id:"u3-sprak-pafugl", type:"text", q:"Finn eksempler på slang, banning og kodeveksling. Hvilken effekt har språket?"}]},
+   {h:"«Baraf/Fairuz» · Før lytting", tasks:[
+     {id:"u3-tittel", type:"text", q:"Hva tror du tittelen «Baraf/Fairuz» betyr?", help:"Tips: baraf betyr «snø» på urdu/hindi, og Fairuz er en kjent arabisk sanger.", rows:2},
+     {id:"u3-hjemme", type:"text", q:"Hvilke ting (mat, musikk, ord, steder) forbinder du med «hjemme»?", rows:3}]},
+   {h:"«Baraf/Fairuz» · Under lytting", tasks:[
+     {id:"u3-baraf-noter", type:"text", q:"Noter språk, steder, personer og kulturelle referanser som nevnes."},
+     {id:"u3-fiolin", type:"text", q:"Legg merke til instrumentene og fiolinen: Hvilken stemning skaper de?", rows:3}]},
+   {h:"«Baraf/Fairuz» · Etter lytting", tasks:[
+     {id:"u3-baraf", type:"text", q:"«Brune føtter rett i baraf» gjentas mange ganger. Hvilken kontrast ligger i bildet, og hva kan det si om identitet?"},
+     {id:"u3-kode", type:"text", q:"Finn ord fra andre språk (f.eks. sharab, dunya, inshallah, Baba, malban, garçon). Hvilke kulturer møtes, og hvilken effekt har kodevekslingen?"},
+     {id:"u3-halv", type:"text", q:"«Halv-halv som Abdelmaguid» og «våre mammaer er hvite som baraf»: Hvordan beskriver teksten det å ha røtter flere steder?"},
+     {id:"u3-fairuz", type:"text", q:"Refrenget snakker direkte til Fairuz (apostrofe). Hvorfor tror du sangeren henvender seg til nettopp henne? Hva har «vi lært oss»?"},
+     {id:"u3-hvorfor", type:"text", q:"Hvorfor-strofen bruker anafor: nesten alle linjene starter likt. Hvem snakkes det til, og hvilken følelse bygger gjentakelsen opp?"},
+     {id:"u3-skifte", type:"text", q:"Tonen skifter fra fest og champagne til sykdom. Hvor skjer skiftet, og hvorfor tror du sangen er bygd opp slik?"},
+     {id:"u3-fyrtarn", type:"text", q:"«Baba, jeg er ikke et fyrtårn / Jeg har bare diskolys på.» Forklar kontrasten. Hva sier den om forholdet mellom far og sønn?"}]},
+   {h:"Sammenlign sangene", tasks:[
+     {id:"u3-sammenlign", type:"text", q:"Sammenlign de to sangene: likheter og forskjeller i tema, tone og virkemidler. Hvordan har Karpe endret måten de skriver om identitet på, fra 2012 til 2022?"}]},
+   {h:"«Da vi var yngre» · Før lesing", tasks:[
+     {id:"u4-se", type:"text", q:"Bla gjennom en side: Hva legger du merke til ved hvordan teksten ser ut?", rows:3},
+     {id:"u4-hvorfor-form", type:"text", q:"Hvorfor kan en forfatter velge å skrive uten store bokstaver og punktum?", rows:3}]},
+   {h:"«Da vi var yngre» · Under lesing", tasks:[
+     {id:"u4-ord", type:"text", q:"Skriv ned ord og uttrykk fra andre språk eller slang. Hva betyr de?", help:"Ordliste: tæsja = stjal · flus = penger · næs = snus · bausj = politiet · wallah = «jeg sverger» (arabisk) · skot = «vær stille» (arabisk) · fadhi ku dirir = somalisk, omtrent «sitte og krangle» · pola-pola = «halvt-halvt» (kroatisk) · drita = svært full"},
+     {id:"u4-venner", type:"text", q:"Noter hva vi får vite om hver av vennene (Marco, Jonas og Arjan)."}]},
+   {h:"«Da vi var yngre» · Etter lesing", tasks:[
+     {id:"u4-form", type:"text", q:"Hvordan påvirker formen (små bokstaver, ingen punktum, korte biter) måten du leser på?"},
+     {id:"u4-sprak", type:"text", q:"Hva forteller språket om fortelleren og miljøet han tilhører?"},
+     {id:"u4-innenfor", type:"text", q:"Hvilke kulturer og miljøer møtes i utdraget? Hvem er «innenfor» og hvem er «utenfor»?"},
+     {id:"u4-titler", type:"text", q:"Se på titlene på tekstbitene. Velg to og forklar hvordan de spiller sammen med innholdet (f.eks. ironien i «i ❤ skole»)."},
+     {id:"u4-vaer-stille", type:"text", q:"«vær stille vær stille 1–2»: Hvordan blir språk både et fellesskap og en kilde til misforståelse? Hva sier Arjans replikk om å «snakke norsk»?"},
+     {id:"u4-ea7", type:"text", q:"«ea7 og jordans»: Hvordan bruker fortelleren klær, merker og utseende til å vise identitet – og stereotypier?"},
+     {id:"u4-pola", type:"text", q:"«kafépolitikere» og «pola-pola»: Hvordan viser tekstbitene at Ivor hører til flere steder samtidig? Hvilken effekt har den siste setningen i «pola-pola»?"},
+     {id:"u4-karpe", type:"text", q:"Sammenlign med en av Karpe-tekstene: Hva har de felles i språk og tema?"}]}
+  ]},
+ {n:49, focus:"Roman, drama og valg", title:"Tante Ulrikkes vei, Førstegangstjenesten og valg av sluttoppgave",
+  lead:"Vi møter to nye stemmer fra Groruddalen og ser en dramatisk scene som vi skriver manus til. Så velger du sluttoppgave og begynner å sammenligne.",
+  texts:[{t:"Tante Ulrikkes vei (utdrag)", m:"Roman, Zeshan Shakar, 2017"},{t:"Førstegangstjenesten", m:"Humorserie, Herman Flesvig, NRK 2019–2020"}],
+  paste:"Romanutdraget får du av læreren (vedlegg 4). Scenen fra Førstegangstjenesten ser vi i klassen (vedlegg 5).",
+  plan:[{items:["«Tante Ulrikkes vei»: Mo og Jamal – to stemmer.","«Førstegangstjenesten»: se scenen og skriv manusutdrag.","Analyse av scenen. Velg sluttoppgave og gruppe – gruppa velger felles tekst(er).","Sammenligning med venndiagram. Lytt til et eksempel på fagsamtale.","Egen analyse: venndiagram og spørsmålsbank."]}],
+  sections:[
+   {h:"«Tante Ulrikkes vei» · Før lesing", tasks:[
+     {id:"u4-tuv-for1", type:"text", q:"Hva vet du om Groruddalen, eller om lignende områder der du bor?", rows:3},
+     {id:"u4-tuv-for2", type:"text", q:"Snakker du likt med læreren, vennene og familien? Gi et eksempel.", rows:3}]},
+   {h:"«Tante Ulrikkes vei» · Under lesing", tasks:[
+     {id:"u4-mo-jonas", type:"text", q:"Lag en oversikt: Hva får vi vite om Mo, og hva får vi vite om Jamal?"},
+     {id:"u4-tuv-sprak", type:"text", q:"Skriv ned ord og setninger som viser forskjellen på språket deres."}]},
+   {h:"«Tante Ulrikkes vei» · Etter lesing", tasks:[
+     {id:"u4-to-fortellere", type:"text", q:"Hvorfor tror du forfatteren lar to forskjellige fortellere skrive?"},
+     {id:"u4-tuv-hvem", type:"text", q:"Hva forteller språket om hvem guttene er, og hvem de vil være?"},
+     {id:"u4-kulturmote", type:"text", q:"Hvilke kulturmøter skildres – mellom kulturer, generasjoner, eller mellom «dalen» og resten av Oslo?"},
+     {id:"u4-tuv-ramme", type:"text", q:"Hvordan påvirker rammen (et forskningsprosjekt) det guttene velger å fortelle?"}]},
+   {h:"«Førstegangstjenesten» · Før visning", tasks:[
+     {id:"u5-stereo", type:"text", q:"Hva er en stereotypi? Gi et eksempel fra film, TV eller sosiale medier.", rows:3},
+     {id:"u5-manus-for", type:"text", q:"Hvordan ser et manus ut? Se på et kort eksempel og skriv ned tre kjennetegn.", rows:3}]},
+   {h:"«Førstegangstjenesten» · Under visning", tasks:[
+     {id:"u5-snakker", type:"text", q:"Noter hvordan karakterene snakker (dialekt, sosiolekt, ordvalg) og oppfører seg."},
+     {id:"u5-manus", type:"text", q:"Skriv ned replikkene i scenen (2–3 minutter). Sett sceneanvisninger i parentes.", help:"Eksempel: NAVN: (lener seg mot køya) Replikk …", rows:10}]},
+   {h:"«Førstegangstjenesten» · Etter visning", tasks:[
+     {id:"u5-typer", type:"text", q:"Hvilke typer møtes i scenen? Hvordan vises forskjellene i språk, kropp og klær?"},
+     {id:"u5-humor", type:"text", q:"Hva ler vi av – og hvem ler vi med eller av? Forsterker eller utfordrer humoren stereotypiene?"},
+     {id:"u5-konflikt", type:"text", q:"Hvordan er konflikten bygd opp i scenen? Hvor er vendepunktet?"},
+     {id:"u5-enrolle", type:"text", q:"Hva skjer når én skuespiller spiller alle hovedrollene? Hvilken effekt har det?"}]},
+   {h:"Velg sluttoppgave", tasks:[
+     {id:"u5-valg", type:"choice", q:"Hvilken fagsamtale velger du?", options:["Valg A – sammenlignende fagsamtale (to tekster)","Valg B – fagsamtale om én tekst"]},
+     {id:"u5-tekster", type:"text", q:"Hvilken tekst eller hvilke tekster har gruppa valgt, og hvem er på gruppa di?", help:"Alle i gruppa analyserer de samme tekstene – hver for seg.", rows:3}]},
+   {h:"Venndiagram", venn:true, fig:"venn", tasks:[
+     {id:"u6-tekst1", type:"text", q:"Bare tekst 1", help:"Tema, virkemidler, perspektiv, symboler", rows:7},
+     {id:"u6-felles", type:"text", q:"Felles", help:"Hva har tekstene felles?", rows:7},
+     {id:"u6-tekst2", type:"text", q:"Bare tekst 2", help:"Tema, virkemidler, perspektiv, symboler", rows:7}]},
+   {h:"Kulturmøtet", tasks:[
+     {id:"u6-kmote", type:"text", q:"Skaper kulturmøtet konflikt, endring eller dialog i tekstene? Begrunn med eksempler."}]},
+   {h:"Spørsmålsbank", tips:true, tasks:[
+     {id:"u6-sporsmal", type:"text", q:"Skriv minst fem spørsmål gruppa kan stille hverandre i fagsamtalen.", help:"Bruk gjerne spørsmålene i boksen over som utgangspunkt.", rows:6}]}
+  ]},
+ {n:50, focus:"Egen analyse", title:"Min analyse og kjøreplan",
+  lead:"Hver elev lager sin egen, fullstendige analyse av gruppas tekst(er). I fagsamtalen deler dere analysene, lytter til hverandre og diskuterer likheter og forskjeller. Dere deler ikke opp virkemidler eller deler av analysen mellom dere. Kjøreplanen er stikkord fra din egen analyse – ikke manus.",
+  plan:[{items:["Ferdigstill din egen analyse: tema, virkemidler og tolkning.","Lag kjøreplan med stikkord fra analysen din. Podcast-grupper planlegger opptak.","Prøvesamtale med veiledning fra læreren.","Juster analysen og kjøreplanen etter tilbakemeldingen.","Siste øving eller opptak. Lagre alt i OneNote."]}],
+  sections:[
+   {h:"Min analyse", tips:true, tasks:[
+     {id:"u7-intro", type:"text", q:"Tekst(ene): Hva heter de, hvem har skrevet dem, og når?", rows:3},
+     {id:"u7-tema", type:"text", q:"Tema: Hva handler teksten(e) om, og hvordan framstilles kulturmøtet?"},
+     {id:"u7-virkemiddel", type:"text", q:"Virkemidler: Minst tre virkemidler med eksempel/sitat og forklart effekt.", help:"Bruk P-E-F for hvert virkemiddel.", rows:8},
+     {id:"u7-tolkning", type:"text", q:"Min tolkning: Hva mener jeg teksten(e) vil si? Valg A: Sammenlign tekstene – skaper kulturmøtet konflikt, endring eller dialog?", rows:6},
+     {id:"u7-hverdag", type:"text", q:"Kobling til egen hverdag eller yrkesliv som elektriker.", rows:3}]},
+   {h:"Kjøreplan for samtalen", tips:true, tasks:[
+     {id:"u7-presentasjon", type:"text", q:"Stikkord til min korte presentasjon av analysen (2–3 minutter).", rows:4},
+     {id:"u7-oppfolging", type:"text", q:"Spørsmål jeg vil stille de andre om deres analyser.", rows:3},
+     {id:"u7-uenig", type:"text", q:"Hvor tror du gruppa kommer til å tolke ulikt? Hvordan vil du begrunne ditt syn?", rows:3},
+     {id:"u7-oppsummering", type:"text", q:"Stikkord til oppsummeringen.", rows:3}]},
+   {h:"Etter prøvesamtalen", tasks:[
+     {id:"u7-feedback", type:"text", q:"Hva fikk du tilbakemelding på, og hva vil du gjøre annerledes?", rows:3}]}
+  ]},
+ {n:51, focus:"Gjennomføring og refleksjon", title:"Fagsamtale og egenvurdering",
+  lead:"Gruppene gjennomfører fagsamtalene live, og vi lytter til podcastene. Alle presenterer sin egen analyse, og gruppa diskuterer likheter og forskjeller. Til slutt vurderer du din egen innsats.",
+  plan:[{items:["Oppvarming: gå gjennom kjøreplanen og øv kort.","Fagsamtaler.","Fagsamtaler.","Fagsamtaler og lytting til podcaster.","Egenvurdering og felles refleksjon."]}],
+  sections:[
+   {h:"Egenvurdering", tasks:[
+     {id:"u8-r1", type:"choice", q:"Virkemidler", options:["Lav","Middels","Høy"]},
+     {id:"u8-r2", type:"choice", q:"Tolkning av kulturmøte", options:["Lav","Middels","Høy"]},
+     {id:"u8-r3", type:"choice", q:"Sammenligning (A) / dybde (B)", options:["Lav","Middels","Høy"]},
+     {id:"u8-r4", type:"choice", q:"Samspill i samtalen", options:["Lav","Middels","Høy"]},
+     {id:"u8-r5", type:"choice", q:"Fagspråk", options:["Lav","Middels","Høy"]},
+     {id:"u8-r6", type:"choice", q:"Muntlig formidling", options:["Lav","Middels","Høy"]}]},
+   {h:"Refleksjon", tasks:[
+     {id:"u8-best", type:"text", q:"Hva fikk du best til i fagsamtalen?", rows:3},
+     {id:"u8-andre", type:"text", q:"Hva lærte du av å høre de andres analyser? Endret du mening om noe?", rows:3},
+     {id:"u8-laert", type:"text", q:"Hva har du lært om kulturmøter og om hvordan tekster og musikk kan vise dem?"}]}
+  ]}
+];
+
+const QUIZ = [
+ {q:"«Han var en løve i kampen»", a:"Metafor"},
+ {q:"«Hun var rask som vinden»", a:"Sammenligning"},
+ {q:"Det samme ordet eller verselinjen kommer flere ganger", a:"Gjentakelse"},
+ {q:"Ord fra flere språk blandes i samme setning", a:"Kodeveksling"},
+ {q:"Noe konkret står for noe større, f.eks. et hjerte for kjærlighet", a:"Symbol"},
+ {q:"Å si det motsatte av det man egentlig mener", a:"Ironi"}
+];
+const QUIZ_OPTS = ["Metafor","Sammenligning","Gjentakelse","Kodeveksling","Symbol","Ironi","Kontrast"];
+
+const VIRKEMIDLER = [["Metafor","Et bilde der noe beskrives som noe annet, uten «som».","«Byen er en jungel»"],["Sammenligning","Et bilde med «som» eller «lik».","«Kald som is»"],["Besjeling","Ting eller natur får menneskelige egenskaper.","«Vinden hvisket»"],["Symbol","Noe konkret som står for noe større.","Påfuglen, fyrtårnet, julaften"],["Gjentakelse / anafor","Ord, linjer eller refreng som kommer igjen og forsterker. Anafor: flere linjer starter likt.","Hvorfor-strofen i «Baraf/Fairuz»"],["Kontrast","Motsetninger stilles opp mot hverandre.","Grå betong – påfugl, kulde – varme, vi – de"],["Ironi","Man sier det motsatte av det man mener.","«i ❤ skole»"],["Rim og rytme","Lydlikhet og takt som gir flyt og trykk.","Rap-flow, balladeformen i «Terje Vigen»"],["Forteller og synsvinkel","Hvem forteller, og gjennom hvems øyne ser vi?","Jeg-forteller, to fortellere (Mo og Jamal)"],["Kodeveksling / multietnolekt","Veksling mellom språk eller språkvarianter.","Ord fra arabisk, urdu, somalisk, kroatisk"],["Apostrofe / direkte tiltale","Teksten snakker direkte til noen.","«Fairuz, på toppen av verden …»"],["Intertekstualitet","Teksten viser til andre tekster, personer eller kultur.","Fairuz i Karpes sangtittel"],["Typografi og form","Hvordan teksten ser ut på siden.","Ingen store bokstaver eller punktum"],["Replikk og sceneanvisning","Det personene sier, og instruksjoner om handling.","(går mot døra) – «Kom igjen!»"],["Vendepunkt","Stedet der handlingen eller en person snur.","Terje velger å skåne engelskmannen"],["Naturskildring","Naturen speiler stemninger og følelser.","Stormen i «Juleaftenen» og «Terje Vigen»"]];
+
+const STARTERS = ["Forfatteren bruker … for å …","Dette får leseren til å …","Et eksempel på dette er …","I motsetning til sangen viser romanen …","Begge tekstene …, men …","Jeg vil bygge videre på det du sa …","Jeg tolket det annerledes, fordi …","Du la merke til … – det så ikke jeg, men …","Jeg er enig/uenig fordi …","Kan du gi et eksempel på det?"];
+
+const QUESTIONS = ["Hvilke virkemidler la vi alle merke til – og hvilke fant bare én av oss?","Hvor tolker vi teksten ulikt? Hva i teksten gjør at begge tolkningene er mulige?","Har noen av dere endret mening etter å ha hørt de andre?","Hvem er «vi» og hvem er «de andre» i teksten? Hvordan vises det i språket?","Hvilket virkemiddel synes du er sterkest, og hvorfor?","Hvem forteller, og hva ville endret seg med en annen forteller?","Skaper kulturmøtet konflikt, endring eller dialog?","Hvordan ville teksten blitt lest for 30 år siden – eller av en annen gruppe lesere?","Kjenner du igjen noe fra egen hverdag, skole eller praksisplass?"];
+
+const CRITERIA = [
+ ["Virkemidler","Nevner noen virkemidler","Forklarer virkemidler med eksempler","Forklarer virkemidler og effekten presist, med godt valgte sitater"],
+ ["Tolkning av kulturmøte","Gjengir handling/innhold","Tolker tema og kobler til kulturmøte","Tolker selvstendig og nyansert, ser flere perspektiver"],
+ ["Sammenligning (A) / dybde (B)","Omtaler tekstene hver for seg / få eksempler","Peker på likheter og forskjeller / flere sider ved teksten","Sammenligner gjennomgående og viser konflikt, endring eller dialog / helhetlig og nyansert"],
+ ["Samspill i samtalen","Presenterer egen analyse, men forholder seg lite til de andres","Lytter, svarer på og følger opp de andres analyser","Sammenligner egen analyse med de andres, utfordrer og bygger videre på ulike tolkninger"],
+ ["Fagspråk","Få fagbegreper","Fagbegreper stort sett riktig","Fagbegreper presist og naturlig"],
+ ["Muntlig formidling","Leser opp, uklar struktur","Snakker fritt med tydelig struktur","Snakker fritt, engasjerende og godt strukturert"]
+];
+
+/* ---------- Illustrasjoner (egne, tegnet som SVG) ---------- */
+const flakes = (n, w, h, seed, r=2.2, col="#fff") => { let s = seed, out = ""; const rnd = () => (s = (s*9301+49297)%233280)/233280;
+  for (let i=0;i<n;i++) out += `<circle cx="${(rnd()*w).toFixed(1)}" cy="${(rnd()*h).toFixed(1)}" r="${(r*(0.5+rnd())).toFixed(1)}" fill="${col}" opacity="${(0.55+rnd()*0.45).toFixed(2)}"/>`; return out; };
+const ILLU = {
+ adichie: `<svg viewBox="0 0 320 180" role="img" aria-label="Én grå bok mot mange fargerike bøker"><rect width="320" height="180" rx="10" fill="#e9eef4"/>
+  <rect x="30" y="58" width="70" height="92" rx="4" fill="#8a94a3"/><rect x="36" y="64" width="58" height="80" rx="2" fill="#a3acb8"/><text x="65" y="108" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">1</text>
+  <text x="65" y="168" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5a6575">én historie</text>
+  <g><rect x="150" y="60" width="20" height="90" fill="#b0602a"/><rect x="172" y="48" width="16" height="102" fill="#2d5a87"/><rect x="190" y="70" width="22" height="80" fill="#e0a43a"/><rect x="214" y="54" width="14" height="96" fill="#2e7d4f"/><rect x="230" y="64" width="20" height="86" fill="#9b3d5c"/><rect x="252" y="50" width="18" height="100" fill="#4a8fb8"/><rect x="272" y="72" width="18" height="78" fill="#c46f3b"/></g>
+  <rect x="146" y="150" width="148" height="4" fill="#5a6575"/><text x="220" y="168" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#5a6575">mange historier</text></svg>`,
+ juleaftenen: `<svg viewBox="0 0 320 180" role="img" aria-label="Et lite hus med lys i vinduet i snøstorm om natta"><rect width="320" height="180" rx="10" fill="#1d2a40"/>
+  <g stroke="#9fb3cc" stroke-width="1.5" opacity=".5" stroke-linecap="round"><line x1="20" y1="30" x2="60" y2="44"/><line x1="200" y1="20" x2="250" y2="36"/><line x1="110" y1="70" x2="150" y2="84"/><line x1="250" y1="80" x2="300" y2="96"/></g>
+  <path d="M0 140 Q80 120 160 136 T320 130 V180 H0Z" fill="#e8eef5"/>
+  <path d="M185 92 L225 62 L265 92 Z" fill="#7a3b22"/><rect x="192" y="92" width="66" height="44" fill="#5b2e1b"/><rect x="204" y="104" width="16" height="14" fill="#f5c451"/><rect x="236" y="108" width="12" height="28" fill="#3a1d11"/>
+  <circle cx="212" cy="111" r="22" fill="#f5c451" opacity=".12"/>
+  <g fill="#2a2a2a"><circle cx="100" cy="112" r="6"/><path d="M92 120 h16 l4 26 h-24z"/></g><path d="M86 126 q-8 4 -6 12" stroke="#2a2a2a" stroke-width="3" fill="none"/><rect x="72" y="134" width="12" height="10" rx="2" fill="#2a2a2a"/>
+  ${flakes(60, 320, 175, 7)}</svg>`,
+ terje: `<svg viewBox="0 0 320 180" role="img" aria-label="En liten robåt på et stormfullt hav og et skip i det fjerne"><rect width="320" height="180" rx="10" fill="#5d6f82"/>
+  <path d="M0 40 Q60 20 120 38 T240 30 T320 36 V0 H0Z" fill="#3e4c5c"/>
+  <g transform="translate(232 72)"><path d="M0 22 h56 l-8 12 h-40z" fill="#2a3440"/><line x1="18" y1="22" x2="18" y2="-14" stroke="#2a3440" stroke-width="2"/><line x1="38" y1="22" x2="38" y2="-8" stroke="#2a3440" stroke-width="2"/><path d="M19 -12 l14 10 h-14z M39 -6 l10 8 h-10z" fill="#c9d2dc"/></g>
+  <path d="M0 118 Q30 96 60 116 T120 112 T180 118 T240 108 T320 116 V180 H0Z" fill="#2d5a87"/>
+  <g transform="translate(96 108) rotate(-10)"><path d="M0 0 h56 q-6 16 -24 16 h-10 q-18 0 -22 -16z" fill="#7a4a2a"/><circle cx="30" cy="-10" r="6" fill="#2a2a2a"/><path d="M24 -4 h12 v6 h-12z" fill="#2a2a2a"/><line x1="10" y1="-2" x2="-14" y2="18" stroke="#c9a77a" stroke-width="3"/><line x1="48" y1="-2" x2="72" y2="18" stroke="#c9a77a" stroke-width="3"/></g>
+  <path d="M0 140 Q40 120 80 140 T160 138 T240 142 T320 136 V180 H0Z" fill="#1f4466"/>
+  <g fill="#fff" opacity=".7"><path d="M52 118 q8 -8 16 0z"/><path d="M200 112 q8 -8 16 0z"/><path d="M130 138 q8 -8 16 0z"/><path d="M262 138 q8 -8 16 0z"/></g></svg>`,
+ pafugl: `<svg viewBox="0 0 320 180" role="img" aria-label="Fargerik påfugl foran grå blokker i tåke"><rect width="320" height="180" rx="10" fill="#cfd5dc"/>
+  <g fill="#9aa3ae"><rect x="14" y="40" width="54" height="120"/><rect x="236" y="30" width="68" height="130"/><rect x="74" y="64" width="40" height="96"/></g>
+  <g fill="#b6bec8">${Array.from({length:24},(_,i)=>`<rect x="${22+ (i%3)*16}" y="${50+Math.floor(i/3)*13}" width="8" height="6"/>`).join("")}${Array.from({length:24},(_,i)=>`<rect x="${246+(i%3)*18}" y="${42+Math.floor(i/3)*14}" width="9" height="6"/>`).join("")}</g>
+  <rect y="96" width="320" height="30" fill="#e3e7eb" opacity=".6"/><rect y="150" width="320" height="30" fill="#8a929c"/>
+  <g transform="translate(168 150)">${Array.from({length:11},(_,i)=>{const a=(-170+i*16)*Math.PI/180, x=Math.cos(a)*78, y=Math.sin(a)*78; const col=["#1f6f78","#2e7d4f","#1f6f78","#2d5a87"][i%4]; return `<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="10" stroke-linecap="round"/><circle cx="${(x*0.92).toFixed(1)}" cy="${(y*0.92).toFixed(1)}" r="8" fill="#e0a43a"/><circle cx="${(x*0.92).toFixed(1)}" cy="${(y*0.92).toFixed(1)}" r="4" fill="#1d3f8a"/>`}).join("")}
+   <ellipse cx="0" cy="-6" rx="11" ry="20" fill="#1d4f9a"/><circle cx="2" cy="-32" r="7" fill="#1d4f9a"/><path d="M8 -32 l7 2 l-7 2z" fill="#e0a43a"/><circle cx="4" cy="-34" r="1.5" fill="#fff"/></g></svg>`,
+ baraf: `<svg viewBox="0 0 320 180" role="img" aria-label="Brune fotspor i snø under fallende snø"><rect width="320" height="180" rx="10" fill="#dfe8f1"/>
+  <path d="M0 70 Q160 50 320 72 V180 H0Z" fill="#f8fbfe"/>
+  ${[[40,150,-20],[78,132,-14],[116,142,-20],[154,122,-12],[192,132,-18],[228,110,-10],[264,118,-16],[296,98,-8]].map(([x,y,r],i)=>`<g transform="translate(${x} ${y}) rotate(${r+ (i%2?0:6)})"><ellipse cx="0" cy="0" rx="7" ry="11" fill="#8a5a3c"/>${[-6,-2,2,6].map((dx,j)=>`<circle cx="${dx}" cy="${-14 - (j===0||j===3?0:2)}" r="2.4" fill="#8a5a3c"/>`).join("")}</g>`).join("")}
+  ${flakes(45, 320, 170, 3, 2.4, "#ffffff")}${flakes(25, 320, 60, 11, 2, "#9fb3cc")}</svg>`,
+ davivaryngre: `<svg viewBox="0 0 320 180" role="img" aria-label="Nett over vannet ved en brygge i sola"><rect width="320" height="180" rx="10" fill="#f3d9b8"/>
+  <circle cx="250" cy="48" r="26" fill="#f5b042"/><g stroke="#f5b042" stroke-width="3" stroke-linecap="round">${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<line x1="${(250+Math.cos(a)*34).toFixed(1)}" y1="${(48+Math.sin(a)*34).toFixed(1)}" x2="${(250+Math.cos(a)*42).toFixed(1)}" y2="${(48+Math.sin(a)*42).toFixed(1)}"/>`}).join("")}</g>
+  <rect y="104" width="320" height="76" fill="#3f7fa6"/><g stroke="#cfe6f3" stroke-width="2" fill="none" opacity=".6"><path d="M10 140 q12 -6 24 0 t24 0"/><path d="M200 160 q12 -6 24 0 t24 0"/><path d="M120 170 q12 -6 24 0 t24 0"/></g>
+  <rect x="40" y="96" width="240" height="10" fill="#7a5a3c"/><rect x="40" y="106" width="8" height="40" fill="#5b4330"/><rect x="272" y="106" width="8" height="40" fill="#5b4330"/>
+  <rect x="100" y="84" width="120" height="22" fill="none" stroke="#2a2a2a" stroke-width="2"/><g stroke="#2a2a2a" stroke-width="1">${Array.from({length:11},(_,i)=>`<line x1="${110+i*10}" y1="84" x2="${110+i*10}" y2="106"/>`).join("")}<line x1="100" y1="95" x2="220" y2="95"/></g>
+  <text x="24" y="40" font-family="sans-serif" font-size="18" font-weight="700" fill="#7a3b22">i ❤ skole</text></svg>`,
+ tanteulrikkes: `<svg viewBox="0 0 320 180" role="img" aria-label="Høye boligblokker i en drabantby med to opplyste vinduer"><rect width="320" height="180" rx="10" fill="#f0c9a0"/>
+  <path d="M0 120 Q80 96 160 112 T320 104 V180 H0Z" fill="#7d9a6b"/>
+  ${[[24,40,60,120],[96,60,50,100],[160,30,62,130],[236,54,56,106]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8b929c"/>`+Array.from({length:Math.floor(h/14)*3},(_,i)=>`<rect x="${x+6+(i%3)*Math.floor((w-12)/3)}" y="${y+6+Math.floor(i/3)*14}" width="${Math.floor((w-12)/3)-5}" height="7" fill="#aab1ba"/>`).join("")).join("")}
+  <rect x="172" y="62" width="14" height="7" fill="#f5c451"/><rect x="190" y="104" width="14" height="7" fill="#f5c451"/>
+  <rect y="160" width="320" height="6" fill="#5a6575"/><rect x="40" y="150" width="90" height="12" rx="4" fill="#b0602a"/><g fill="#f3e1cf">${[48,64,80,96,112].map(x=>`<rect x="${x}" y="153" width="10" height="5"/>`).join("")}</g></svg>`,
+ forstegang: `<svg viewBox="0 0 320 180" role="img" aria-label="Fire like luer på knagger over en køyeseng"><rect width="320" height="180" rx="10" fill="#d9d4c3"/>
+  <rect x="30" y="34" width="260" height="6" fill="#6b5a3e"/>
+  ${[0,1,2,3].map(i=>{const x=62+i*66;return `<circle cx="${x}" cy="44" r="3" fill="#3d3a33"/><path d="M${x-22} 70 q22 -26 44 0z" fill="#4f5d3a"/><rect x="${x-26}" y="68" width="52" height="6" rx="3" fill="#3f4a2e"/>`}).join("")}
+  <rect x="60" y="96" width="200" height="8" fill="#55606b"/><rect x="60" y="136" width="200" height="8" fill="#55606b"/><rect x="56" y="90" width="6" height="80" fill="#3d454e"/><rect x="258" y="90" width="6" height="80" fill="#3d454e"/>
+  <rect x="64" y="88" width="190" height="8" rx="3" fill="#7b8a5c"/><rect x="64" y="128" width="190" height="8" rx="3" fill="#7b8a5c"/><rect x="70" y="82" width="34" height="8" rx="4" fill="#efece4"/><rect x="70" y="122" width="34" height="8" rx="4" fill="#efece4"/></svg>`
+};
+const FIG = {
+ pef: `<svg viewBox="0 0 640 120" role="img" aria-label="P-E-F: Pek, Eksempel, Forklar"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#b0602a"/></marker></defs>
+  ${[["P","Pek på","virkemiddelet"],["E","Eksempel","eller sitat"],["F","Forklar","effekten"]].map(([l,a,b],i)=>`<g transform="translate(${10+i*215} 10)"><rect width="190" height="100" rx="12" fill="#f6e7dc" stroke="#b0602a" stroke-width="2"/><text x="24" y="66" font-family="sans-serif" font-size="52" font-weight="800" fill="#b0602a">${l}</text><text x="72" y="48" font-family="sans-serif" font-size="18" font-weight="700" fill="#17202c">${a}</text><text x="72" y="72" font-family="sans-serif" font-size="16" fill="#5a6575">${b}</text></g>`).join("")}
+  <line x1="202" y1="60" x2="223" y2="60" stroke="#b0602a" stroke-width="3" marker-end="url(#ar)"/><line x1="417" y1="60" x2="438" y2="60" stroke="#b0602a" stroke-width="3" marker-end="url(#ar)"/></svg>`,
+ venn: `<svg viewBox="0 0 520 240" role="img" aria-label="Venndiagram: tekst 1, felles, tekst 2"><circle cx="190" cy="110" r="100" fill="#2d5a87" fill-opacity=".18" stroke="#2d5a87" stroke-width="2"/><circle cx="330" cy="110" r="100" fill="#b0602a" fill-opacity=".18" stroke="#b0602a" stroke-width="2"/>
+  <text x="140" y="104" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#2d5a87">Bare</text><text x="140" y="126" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#2d5a87">tekst 1</text>
+  <text x="260" y="116" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#17202c">Felles</text>
+  <text x="380" y="104" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#b0602a">Bare</text><text x="380" y="126" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#b0602a">tekst 2</text>
+  <text x="260" y="234" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5a6575">tema · virkemidler · perspektiv · symboler</text></svg>`,
+ terjetid: `<svg viewBox="0 0 820 130" role="img" aria-label="Tidslinje over handlingen i Terje Vigen"><line x1="60" y1="60" x2="760" y2="60" stroke="#2d5a87" stroke-width="4" stroke-linecap="round"/>
+  ${[["1809","Ror til Danmark","for å hente mat"],["1809","Tatt til fange","av engelskmennene"],["1814","Kommer hjem:","kona og datteren er døde"],["Mange år senere","Losen møter","engelskmannen igjen"],["Vendepunktet","Velger å tilgi","og redde dem"]].map(([y,a,b],i)=>{const x=82+i*164; return `<circle cx="${x}" cy="60" r="10" fill="${i===4?'#b0602a':'#fff'}" stroke="${i===4?'#b0602a':'#2d5a87'}" stroke-width="4"/><text x="${x}" y="38" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#b0602a">${y}</text><text x="${x}" y="94" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#17202c">${a}</text><text x="${x}" y="114" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5a6575">${b}</text>`}).join("")}</svg>`
+};
+const ILLU_FOR = t => {
+  const k = t.toLowerCase();
+  if (k.includes("single story")) return "adichie";
+  if (k.includes("juleaftenen")) return "juleaftenen";
+  if (k.includes("terje")) return "terje";
+  if (k.includes("påfugl")) return "pafugl";
+  if (k.includes("baraf")) return "baraf";
+  if (k.includes("da vi var yngre")) return "davivaryngre";
+  if (k.includes("tante ulrikkes")) return "tanteulrikkes";
+  if (k.includes("førstegangstjenesten")) return "forstegang";
+  return null;
+};
+
+const PORTRAIT = { juleaftenen:{src:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCACWAHIDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5xvbuYynaxwfwqETyAZZznr9KkuAAST68VVdsjAq2h3JpJCyHLHJqBZnSQHOaFJ6c01+o4pNDTJJ3G4MrHPtUGWPrUhUZGetSxwseV5qWUiF9wAyajK89avNbNs3SZPpVcouORjikVYjK4GQeKCMUm8q2O1OLDb0piG4zTwCADmowSR/hS5xxTSFcswuR34qzDK6EkMapRdOtTI2DTsS2DTvuPzd6KhPU9aKysVct3TDeR1xVQkZqe4BDH61WJ5rpZihxPIpyrluaiyM9as2S5k9ahlotWGnyXt0kcaks3HFe5eBfhfa3Nuv25GJYdTXE/DWzik1bzZmCrGBlj0BNfTuhRWU9jC1vexgoOSjivLxtaSfLHQ9jCUIqHtJHlfiz4HbLVp9IvFZlG4wzD+RFeH694bvNNnkiuYvKdDj2NfXHiHWbCG4Ful550vZEbex/KvHfiHcxT3nlmIhz2YVlhq9Xm5Zao0q4aLhz7M8DlXYSCACKgjb59p5BrZ8QwpDdNsxkk5FYg4kB9DXq7o8eXussqhU01zz0NWXA35xweahm4bPaiLHNWFjYdKkUfMTVYNg9etTRnOau5kxhIyaKD1oqALt0OvrmqL8Vfu+Qx7ZqhKetdEiERA5NaWloSc1mitfSjlgB1IrI0idv4DkZbyfDmONgNzbtvfpXf6Rd32kQ6ldLsntEXK7yR8xPAB5yaxPhF5Nvd3KyKrbgODzXaeNLu3islR5I4w8q/IeOByD9OTXl4iV5uNj6DCUrUlO5z2mG6u7Wea5mkgvMMUiViu1u2cEEgjnNY+qNqF3ZlryDcImPl3THHmDvgdT9favTdLv7C50GCU20EhAIDOgJBHHBrhPGWqbg6oAFA7DFZ05NzskdFSlam5Sen5ni+vBmu5S553HisdULt8o74roPEaFrokDbu5xVfR7BpnM7f6pDhfc16d7I+elC8iK4haMBO+BmqcmVBHoa1r/aHy30rPlAZCc9TREUyqFzg1NCMFhUacc8e1SxnBNaIxY2im0VmBbuH3KaoynnParLMTGxNVJDXRJkJDR1rSsWKyKccCs5DV6F8FcdazbNIbnpPgy8a11OFuzjBr0zWL37TbiG7sY7gY+Qh1zj8eRXA/B/Toda8TW1rdyBY2hmbJOMERsQcnjrXcWWp6OVkt7ydTcwsUOxwRxXm4qDvzJHuYCqmuSTJdMlDWDIIPJjXOATmuG8RShQ0hxt5GDXR6x4is4IHSCVSvt3qp4U8Eah4+DyW0sCWiNjHmAux/3RyB7mow8GpczN8XXhGHKmeM+ILkSTgIR74rS0y7hlsYorYbTGMOD1qP4kWEOleLL7TLR0kjsnMLMnILj7368fhXPWM8lvMHjz7j1HpXpOF1Y8BVPeua2prmQ8cetZkowrc1qXQEiCRSCrDIFZlwm0HJqYlzRW7DFSx8r9KjxyKlj4WtEYMZn6UUw9aKkRM5+Qj3qs+CeKkc9RUZHFatkiIPmFaFuo4NVYEywq25EabQRvP6VG5pHRXNBrwiDyUYhehwev/wBaqKO0DGWOQg5/hOMVFuJXHCr60x3DHG4keuMVpZWFd7liW7llwHuZGB7M2aht557aQSW0skMvZomKn8xURKmQgDI7YpHfJXqMUrILtjnmdy7ylmdjkknqfeot3p9ae64UYPNQkkg0rk3NKwl8yJ4Cc4+Zf6imXQ+X6VTicq6snDDmrzypcR5ThxyVrOSs7o3hK6synSqTilYUhWncloiPWiiilcnlJZB19aYB171ZmUcj6VXbjOa0ZCJo3WIZJ5xUYdmJcnlv0pioXbg8+9KPlO0np3ppWBu5PIVCgADOM5qqXJ+lOduCck02JwkqOyBwrAlT/EM9KGwQok+UDaM5+93pYxukAzx71a1m8j1DUJLmKBbdHwPLXGBgewFVkwGz6CpW12OWj0Flbk9qhYnHtSk5JpG4AFBIDjFISQ2RxQelJSAmWXj5h+IqZNrdDVZBkHnFOgOH9KVjRS7jyKKdmipNLEszdaquxPAPFPmf5fcmoWPHvWtzBgSRj2p6kEjcTUVKoOaVxD2x74q1py2JjujevIHEeYQnd/eqTHmpmtZks0uin7h2KK2e4pSaHHuRjOMnp0FOY7VwOpqMnoPSkJ5oEOU4oP15ptJQApNITQaSgCRenNKvf1po96VSN1BSJBRTaKk0GyfeNNY5pz/1phqjJ7hQKSpLeGS4mWOFdzt0FAhpp/my+QIy7eSG3Bc8Z9aaylSQw5HanyTvJBFE33I87fxpDWhHSU4D0HNJTEFJQTSUAFFFFADhSjg00U9Rk0FIXJoozRUljX5JpD0pzj5z9aGHFUQ0R0+J2jdXQ4YHIIpuOaOlAh8rvNKXc5Y8k0ypbURmZRMWEffb1pswUSt5Zyval5BZ2uOjkVVPXd71Na3YhhlQxqzOfvY5x6VA8RWNXyCDxxUdFkx3cWIaKWkpkhRRQKAHKKkj4amKOacBzQUhMn1oooqTQuzWp3cEdM1B5J6ZFFFK+g7IDB9KYYsUUUJiaQgi+XOe9Si2BUnPSiincVkRrEWzg8KM8mkMfAoooCwhj9xSGOiii4mkJt5pdmKKKLhZDgtKFycUUUFWQbKKKKQ7H//Z", alt:"Maleri av Henrik Wergeland"}, terje:{src:"data:image/jpeg;base64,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", alt:"Fotografi av Henrik Ibsen"} };
+function art(svg, cls){ const d = el("div",{class:cls||"art"}); d.innerHTML = svg; return d; }
+
+/* ---------- Lagring (bare i denne nettleseren) ---------- */
+const KEY = "kulturmoter-arbeidshefte-v1";
+let state = {name:"", answers:{}, quiz:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e) {}
+let saveTimer = null;
+function persist(){ clearTimeout(saveTimer); saveTimer = setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }, 300); }
+
+/* ---------- Hjelpere ---------- */
+const $ = s => document.querySelector(s);
+function el(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)){
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const k of kids){ if (k == null) continue; e.append(k.nodeType ? k : document.createTextNode(k)); }
+  return e;
+}
+function allTasks(w){ return w.sections.flatMap(s => s.tasks); }
+function weekProgress(w){
+  const t = allTasks(w); const done = t.filter(x => (state.answers[x.id]||"").toString().trim()).length;
+  return {done, total:t.length};
+}
+
+/* ---------- Navigasjon ---------- */
+const VIEWS = ["oversikt", ...WEEKS.map(w => "uke-"+w.n), "verktoy"];
+function current(){ const h = location.hash.replace("#",""); return VIEWS.includes(h) ? h : "oversikt"; }
+
+function renderNav(){
+  const nav = $("#nav"); nav.textContent = "";
+  const cur = current();
+  const mk = (id, node, title, sub, cls, prog) => {
+    const a = el("a", {href:"#"+id, class:cls||""}, el("span",{class:"node", text:node}),
+      el("span",{class:"lbl"}, el("span",{text:title}), el("small",{text:sub}),
+        prog ? el("span",{class:"bar"}, (()=>{const i=el("i"); i.style.width = (prog.total? Math.round(prog.done/prog.total*100):0)+"%"; return i;})()) : null));
+    if (id === cur) a.setAttribute("aria-current","page");
+    a.title = title;
+    nav.append(a);
+  };
+  mk("oversikt","i","Oversikt","Mål og plan","special");
+  WEEKS.forEach(w => { const p = weekProgress(w); mk("uke-"+w.n, String(w.n), w.focus, "Uke "+w.n+" · "+p.done+"/"+p.total, p.done===p.total && p.total ? "done":"", p); });
+  mk("verktoy","V","Verktøykasse","Virkemidler og kriterier","special");
+}
+
+/* ---------- Visninger ---------- */
+function renderTask(t){
+  const box = el("div",{class:"task"});
+  if (t.type === "text"){
+    const id = "f-"+t.id;
+    box.append(el("label",{for:id, text:t.q}));
+    if (t.help) box.append(el("p",{class:"help", text:t.help}));
+    const ta = el("textarea",{id, rows:String(t.rows||4)});
+    ta.value = state.answers[t.id] || "";
+    ta.addEventListener("input", () => { state.answers[t.id] = ta.value; persist(); renderNav(); updateWeekPill(); });
+    box.append(ta);
+  } else if (t.type === "choice"){
+    box.append(el("div",{class:"q", text:t.q, id:"q-"+t.id}));
+    const ch = el("div",{class:"choices", role:"radiogroup", "aria-labelledby":"q-"+t.id});
+    t.options.forEach((o,i) => {
+      const id = "f-"+t.id+"-"+i;
+      const inp = el("input",{type:"radio", name:t.id, id, value:o});
+      if (state.answers[t.id] === o) inp.checked = true;
+      inp.addEventListener("change", () => { state.answers[t.id] = o; persist(); renderNav(); updateWeekPill(); });
+      ch.append(el("label",{for:id}, inp, el("span",{text:o})));
+    });
+    box.append(ch);
+  }
+  return box;
+}
+
+let pillRef = null, pillWeek = null;
+function updateWeekPill(){
+  if (!pillRef || !pillWeek) return;
+  const p = weekProgress(pillWeek);
+  pillRef.textContent = p.done+" av "+p.total+" oppgaver besvart";
+  pillRef.className = "pill" + (p.done===p.total ? " ok" : "");
+}
+
+function renderQuiz(){
+  const wrap = el("div",{class:"quiz"});
+  QUIZ.forEach((item,i) => {
+    const qi = el("div",{class:"qitem"}, el("div",{class:"q", text:(i+1)+". "+item.q, id:"qz-"+i}));
+    const ch = el("div",{class:"choices", role:"radiogroup", "aria-labelledby":"qz-"+i});
+    const fb = el("div",{class:"fb"});
+    const show = v => { if(!v){fb.textContent="";return;} const ok = v===item.a; fb.textContent = ok ? "Riktig!" : "Ikke helt – prøv igjen."; fb.className = "fb "+(ok?"right":"wrong"); };
+    QUIZ_OPTS.forEach((o,j) => {
+      const id = "qz-"+i+"-"+j;
+      const inp = el("input",{type:"radio", name:"qz"+i, id, value:o});
+      if (state.quiz[i] === o) inp.checked = true;
+      inp.addEventListener("change", () => { state.quiz[i] = o; persist(); show(o); score(); });
+      ch.append(el("label",{for:id}, inp, el("span",{text:o})));
+    });
+    show(state.quiz[i]);
+    qi.append(ch, fb); wrap.append(qi);
+  });
+  const sc = el("p",{class:"pill"});
+  function score(){ const r = QUIZ.filter((q,i)=>state.quiz[i]===q.a).length; sc.textContent = "Poeng: "+r+" av "+QUIZ.length; sc.className = "pill"+(r===QUIZ.length?" ok":""); }
+  score();
+  wrap.append(sc);
+  return wrap;
+}
+
+function renderWeek(w){
+  const v = el("div",{class:"view"});
+  pillWeek = w; pillRef = el("span",{class:"pill"});
+  const head = el("div",{class:"week-head"},
+    el("span",{class:"eyebrow", text:"Uke "+w.n+" · "+w.focus}),
+    el("h2",{text:w.title}),
+    el("div",{class:"meta"}, pillRef));
+  updateWeekPill();
+  const intro = el("section",{class:"panel"}, head, el("p",{class:"lead", text:w.lead}));
+  if (w.texts){
+    const tc = el("div",{class:"texts"});
+    w.texts.forEach(t => {
+      const title = t.href ? el("a",{href:t.href, target:"_blank", rel:"noopener"}, el("b",{text:t.t})) : el("b",{text:t.t});
+      const k = ILLU_FOR(t.t);
+      const pt = PORTRAIT[k];
+      const head = pt ? el("div",{class:"author"}, el("img",{src:pt.src, alt:pt.alt, width:"48", height:"60"}), el("div",{class:"author-t"}, title, el("span",{text:t.m}))) : null;
+      tc.append(el("div",{class:"textcard"}, k ? art(ILLU[k]) : null, head || title, head ? null : el("span",{text:t.m})));
+    });
+    intro.append(tc);
+  }
+  if (w.paste) intro.append(el("div",{class:"paste", text:w.paste}));
+  v.append(intro);
+  if (w.plan){
+    const ol = el("ol",{class:"okter"});
+    w.plan.flatMap(d => d.items).forEach((x,i) => ol.append(el("li",{}, el("b",{text:"Økt "+(i+1)+" "}), x)));
+    v.append(el("section",{class:"panel"}, el("h3",{text:"Plan for uka – 5 økter"}), el("p",{class:"help", text:"Vi tar øktene i rekkefølge og fortsetter der vi slapp, uansett hvor mange økter vi har hver dag."}), ol));
+  }
+  if (w.poem){
+    v.append(el("section",{class:"panel"}, el("h3",{text:w.poem.title}), el("div",{class:"poem", lang:"en", text:w.poem.text}), w.poem.gloss ? el("p",{class:"help", text:w.poem.gloss}) : null));
+  }
+  if (w.quiz){
+    v.append(el("section",{class:"panel"}, el("h3",{text:"Quiz: Kjenner du virkemidlene?"}), renderQuiz()));
+  }
+  w.sections.forEach(s => {
+    const p = el("section",{class:"panel"}, el("h3",{text:s.h}));
+    if (s.tips){
+      const box = el("div",{class:"tips"});
+      const q = el("ul"); QUESTIONS.forEach(x => q.append(el("li",{text:x})));
+      const st = el("ul"); STARTERS.forEach(x => st.append(el("li",{text:x})));
+      box.append(el("div",{}, el("b",{text:"Spørsmål til fagsamtalen"}), q), el("div",{}, el("b",{text:"Setningsstartere"}), st));
+      p.append(box);
+    }
+    if (s.summary) p.append(el("div",{class:"note"}, el("b",{text:"Kort sammendrag: "}), s.summary));
+    const fk = s.fig || null;
+    if (fk) p.append(art(FIG[fk], "fig"));
+    if (s.venn){ const g = el("div",{class:"venn"}); s.tasks.forEach(t => g.append(renderTask(t))); p.append(g); }
+    else s.tasks.forEach(t => p.append(renderTask(t)));
+    v.append(p);
+  });
+  const i = WEEKS.indexOf(w);
+  const prev = i>0 ? el("a",{href:"#uke-"+WEEKS[i-1].n, text:"← Uke "+WEEKS[i-1].n}) : el("a",{href:"#oversikt", text:"← Oversikt"});
+  const next = i<WEEKS.length-1 ? el("a",{href:"#uke-"+WEEKS[i+1].n, text:"Uke "+WEEKS[i+1].n+" →"}) : el("a",{href:"#verktoy", text:"Verktøykasse →"});
+  v.append(el("div",{class:"pager"}, prev, next));
+  return v;
+}
+
+function renderOverview(){
+  pillRef = null; pillWeek = null;
+  const v = el("div",{class:"view"});
+  v.append(el("section",{class:"panel"},
+    el("span",{class:"eyebrow", text:"Velkommen"}),
+    el("h2",{text:"Slik jobber du"}),
+    el("p",{class:"lead", text:"Gå gjennom læringsstien uke for uke. Svarene dine lagres automatisk i denne nettleseren. Etter hver time: trykk «Kopier ukas svar» og lim svarene inn i OneNote. Svarene følger ikke med hvis du bytter maskin eller nettleser, så OneNote er din sikkerhetskopi. Du kan også laste ned alt som PDF."}),
+    el("div",{class:"note", text:"Sluttoppgaven er en fagsamtale i gruppe (3–4 elever), live eller som podcast. Alle i gruppa analyserer de samme tekstene hver for seg. Valg A: sammenlign en sang/et dikt med en roman eller dramatisk tekst. Valg B: analyser én tekst. I samtalen deler dere analysene og diskuterer likheter og forskjeller."})));
+  const g = el("section",{class:"panel"}, el("h3",{text:"Læringsmål"}));
+  const ul = el("ul",{class:"goals"}); GOALS.forEach(x => ul.append(el("li",{text:x}))); g.append(ul); v.append(g);
+  const grid = el("div",{class:"overview-grid"});
+  WEEKS.forEach(w => { const p = weekProgress(w);
+    grid.append(el("a",{href:"#uke-"+w.n, class:"ocard"}, el("span",{class:"n", text:"Uke "+w.n+" · "+w.focus}), el("b",{text:w.title}), el("small",{text:p.done+" av "+p.total+" besvart"}))); });
+  v.append(el("section",{class:"panel"}, el("h3",{text:"Læringssti"}), grid));
+  return v;
+}
+
+function renderTools(){
+  pillRef = null; pillWeek = null;
+  const v = el("div",{class:"view"});
+  const cards = el("div",{class:"cards"});
+  VIRKEMIDLER.forEach(([n,d,e]) => cards.append(el("div",{class:"vcard"}, el("b",{text:n}), el("span",{text:d}), el("em",{text:"Eks.: "+e}))));
+  v.append(el("section",{class:"panel"}, el("span",{class:"eyebrow", text:"Verktøykasse"}), el("h2",{text:"Virkemiddelkort"}), cards));
+  v.append(el("section",{class:"panel"}, el("h3",{text:"Analysemodellen P-E-F"}), art(FIG.pef, "fig"),
+    el("p",{class:"lead"}, el("b",{text:"P"}), "ek på virkemiddelet → ", el("b",{text:"E"}), "ksempel eller sitat → ", el("b",{text:"F"}), "orklar effekten og koblingen til tema."),
+    el("div",{class:"note", text:"Eksempel: Karpe bruker kontrast i «Påfugl». Verset beskriver grå betong, sørpe og tåke, mens refrenget gjentar «jeg er en påfugl». Kontrasten viser at fortelleren skiller seg ut og er stolt av hvem han er, selv i grå omgivelser."})));
+  const st = el("ul",{class:"goals"}); STARTERS.forEach(s => st.append(el("li",{text:s})));
+  v.append(el("section",{class:"panel"}, el("h3",{text:"Setningsstartere"}), st));
+  const qs = el("ul",{class:"goals"}); QUESTIONS.forEach(s => qs.append(el("li",{text:s})));
+  v.append(el("section",{class:"panel"}, el("h3",{text:"Spørsmål til fagsamtalen"}), qs));
+  const tb = el("table"); const thead = el("thead",{}, el("tr",{}, el("th",{text:"Kriterium"}), el("th",{text:"Lav"}), el("th",{text:"Middels"}), el("th",{text:"Høy"})));
+  const tbody = el("tbody"); CRITERIA.forEach(r => tbody.append(el("tr",{}, ...r.map((c,i)=> i===0 ? el("th",{text:c}) : el("td",{text:c})))));
+  tb.append(thead, tbody);
+  v.append(el("section",{class:"panel"}, el("h3",{text:"Vurderingskriterier"}), el("p",{class:"help", text:"Hver elev vurderes individuelt ut fra egne bidrag i samtalen og svar på oppfølgingsspørsmål."}), el("div",{class:"tablewrap"}, tb)));
+  return v;
+}
+
+function render(){
+  const cur = current(); const main = $("#main"); main.textContent = "";
+  if (cur === "oversikt") main.append(renderOverview());
+  else if (cur === "verktoy") main.append(renderTools());
+  else main.append(renderWeek(WEEKS.find(w => "uke-"+w.n === cur)));
+  renderNav();
+  $("#pdfWeek").hidden = !cur.startsWith("uke-");
+  $("#copyWeek").hidden = !cur.startsWith("uke-");
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+
+const nameInput = $("#studentName");
+nameInput.value = state.name || "";
+nameInput.addEventListener("input", () => { state.name = nameInput.value; persist(); });
+
+/* ---------- PDF ---------- */
+let dlPromise = null;
+function getDownloads(){
+  if (!dlPromise){
+    dlPromise = (window.claude && typeof window.claude.use === "function") ? window.claude.use("downloads").catch(()=>null) : Promise.resolve(null);
+  }
+  return dlPromise;
+}
+getDownloads();
+
+function buildPdf(weeks, blank){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm", format:"a4"});
+  const M = 18, W = 210 - 2*M, H = 297; let y = M;
+  const ensure = h => { if (y + h > H - M){ doc.addPage(); y = M; } };
+  const write = (txt, size, style, color, gap) => {
+    doc.setFont("helvetica", style); doc.setFontSize(size); doc.setTextColor(...(color||[23,32,44]));
+    const lines = doc.splitTextToSize(String(txt), W); const lh = size*0.42;
+    lines.forEach(l => { ensure(lh); doc.text(l, M, y); y += lh; });
+    y += gap||0;
+  };
+  write("Kulturmøter i tekst", 20, "bold", [23,32,44], 1);
+  write("Arbeidshefte · Norsk Vg2 elektro", 11, "normal", [90,101,117], 2);
+  write("Navn: " + (blank ? "______________________________" : (state.name || "________________")) + "      Dato: " + new Date().toLocaleDateString("nb-NO"), 11, "normal", [23,32,44], 4);
+  if (weeks.length === WEEKS.length){
+    write("Læringsmål", 13, "bold", [176,96,42], 1);
+    GOALS.forEach(g => write("• " + g, 10, "normal", null, 1));
+    y += 3;
+  }
+  weeks.forEach(w => {
+    ensure(20);
+    doc.setDrawColor(176,96,42); doc.setLineWidth(0.6); doc.line(M, y, M+W, y); y += 6;
+    write("Uke " + w.n + " · " + w.focus, 10, "bold", [176,96,42], 0.5);
+    write(w.title, 15, "bold", null, 1);
+    if (w.texts) write("Tekster: " + w.texts.map(t => t.t + " (" + t.m + ")").join("; "), 10, "italic", [90,101,117], 2);
+    if (w.poem){ write(w.poem.title, 11, "bold", null, 1); w.poem.text.replace(/[“”]/g, '"').split("\n").forEach(l => write(l, 10, "normal", null, 0)); y += 3; }
+    if (w.quiz && !blank){
+      const r = QUIZ.filter((q,i)=>state.quiz[i]===q.a).length;
+      write("Quiz om virkemidler: " + r + " av " + QUIZ.length + " riktige", 10, "normal", null, 2);
+    }
+    w.sections.forEach(s => {
+      ensure(12); write(s.h, 12, "bold", [45,90,135], 1);
+      s.tasks.forEach(t => {
+        write(t.q, 10.5, "bold", null, 1);
+        if (t.type === "choice"){
+          if (blank) write(t.options.map(o => "☐ " + o).join("    ").replace(/☐/g,"[ ]"), 10, "normal", null, 2);
+          else write("Svar: " + (state.answers[t.id] || "(ikke besvart)"), 10.5, "normal", null, 2.5);
+        } else if (blank){
+          const n = Math.min(Math.max(t.rows||4, 3), 10);
+          for (let i=0;i<n;i++){ ensure(8); y += 7; doc.setDrawColor(200,206,215); doc.setLineWidth(0.2); doc.line(M, y, M+W, y); }
+          y += 4;
+        } else {
+          const a = (state.answers[t.id] || "").trim();
+          write(a || "(ikke besvart)", 10.5, a ? "normal" : "italic", a ? null : [140,148,160], 3);
+        }
+      });
+      y += 1;
+    });
+    y += 3;
+  });
+  const pages = doc.getNumberOfPages();
+  for (let i=1;i<=pages;i++){ doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(140,148,160); doc.text("Kulturmøter i tekst · side " + i + " av " + pages, M, H - 8); }
+  return doc.output("blob");
+}
+
+function slug(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/æ/g,"ae").replace(/ø/g,"o").replace(/å/g,"a").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+const status = $("#status");
+async function download(kind){
+  if (!window.jspdf){ status.textContent = "PDF-verktøyet lastet ikke. Last inn siden på nytt og prøv igjen."; return; }
+  let weeks = WEEKS, blank = false, fname;
+  const who = slug(state.name);
+  if (kind === "week"){ const w = WEEKS.find(w => "uke-"+w.n === current()); if (!w) return; weeks = [w]; fname = "kulturmoter-uke-"+w.n+(who?"-"+who:"")+".pdf"; }
+  else if (kind === "blank"){ blank = true; fname = "kulturmoter-tomt-arbeidshefte.pdf"; }
+  else fname = "kulturmoter-arbeidshefte"+(who?"-"+who:"")+".pdf";
+  status.textContent = "Lager PDF …";
+  const dl = await getDownloads();
+  if (!dl){
+    try {
+      const blob = buildPdf(weeks, blank);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = fname; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      status.textContent = "PDF-en er lastet ned: " + fname;
+    } catch(e){ status.textContent = "Kunne ikke lage PDF-en. Prøv igjen, eller kopier svarene dine til OneNote."; }
+    return;
+  }
+  try {
+    const blob = buildPdf(weeks, blank);
+    await dl.save({filename:fname, data:blob});
+    status.textContent = "PDF-en er lagret: " + fname;
+  } catch(e){
+    const c = e && e.code;
+    status.textContent = c === "declined" ? "Nedlastingen ble avbrutt." : c === "rate_limited" ? "Vent litt og prøv igjen." : "Kunne ikke lagre PDF-en her. Prøv igjen, eller åpne siden i en vanlig nettleser.";
+  }
+}
+$("#pdfAll").addEventListener("click", () => download("all"));
+$("#pdfWeek").addEventListener("click", () => download("week"));
+$("#pdfBlank").addEventListener("click", () => download("blank"));
+
+/* ---------- Kopier svar (til OneNote o.l.) ---------- */
+function buildText(weeks){
+  const out = [];
+  out.push("Kulturmøter i tekst – " + (state.name || "(navn mangler)") + " – " + new Date().toLocaleDateString("nb-NO"));
+  weeks.forEach(w => {
+    out.push("", "UKE " + w.n + " · " + w.focus.toUpperCase() + ": " + w.title);
+    if (w.quiz){ const r = QUIZ.filter((q,i)=>state.quiz[i]===q.a).length; out.push("Quiz om virkemidler: " + r + " av " + QUIZ.length + " riktige"); }
+    w.sections.forEach(s => {
+      out.push("", s.h);
+      s.tasks.forEach(t => {
+        const a = (state.answers[t.id] || "").toString().trim();
+        out.push("• " + t.q, a || "(ikke besvart)", "");
+      });
+    });
+  });
+  return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function showCopyBox(text){
+  const box = $("#copyBox"), ta = $("#copyText");
+  ta.value = text; box.hidden = false; ta.focus(); ta.select();
+}
+function copyAnswers(kind){
+  let weeks = WEEKS;
+  if (kind === "week"){ const w = WEEKS.find(w => "uke-"+w.n === current()); if (!w) return; weeks = [w]; }
+  const text = buildText(weeks);
+  const ok = () => { status.textContent = "Svarene er kopiert. Lim dem inn i OneNote med Ctrl + V (Cmd + V på Mac)."; $("#copyBox").hidden = true; };
+  const fail = () => { status.textContent = "Kunne ikke kopiere automatisk – kopier teksten under selv."; showCopyBox(text); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+    else fail();
+  } catch(e){ fail(); }
+}
+$("#copyWeek").addEventListener("click", () => copyAnswers("week"));
+$("#copyAll").addEventListener("click", () => copyAnswers("all"));
+$("#copyClose").addEventListener("click", () => { $("#copyBox").hidden = true; });
+
+render();
+</script>
+
+</body>
+</html>
