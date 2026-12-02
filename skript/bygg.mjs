@@ -100,6 +100,10 @@ const sist = fellesfag.findIndex(f => f.id === "norskopplaering");
 const FAG = [...fellesfag];
 FAG.splice(sist < 0 ? FAG.length : sist, 0, ...egne);
 
+// Bare disse fagene vises på min side
+const VIS = ["norsk", "engelsk", "kroppsoving"];
+for (let i = FAG.length - 1; i >= 0; i--) if (!VIS.includes(FAG[i].id)) FAG.splice(i, 1);
+
 // Filer i kolleger/<fag>/<tema>/ vises i temaet
 const tema = new Map(deler(FAG));
 for (const fil of filer("kolleger").sort()) {
