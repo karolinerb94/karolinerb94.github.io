@@ -41,6 +41,7 @@ Bilder til en HTML-fil legges i en mappe med samme navn som filen.
 - `engelsk/speaking`
 - `engelsk/writing`
 - `engelsk/culture`
+- `engelsk/robust-til-eksamen` (øvingsrommene ligger i undermappen `rom/` og står i `egne-fag.js`)
 
 ### Geografi
 - `geografi/landskap`

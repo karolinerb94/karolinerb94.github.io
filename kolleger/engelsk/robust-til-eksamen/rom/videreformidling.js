@@ -1,0 +1,61 @@
+window.EKSAMEN = { id: "eng-videre",
+tittel: "Del 2: Videreformidling",
+intro: "Du hører noe, og en annen trenger å få vite det. Finn det viktigste, si det med egne ord, og tilpass det til den som skal lese.",
+bilde: { fil: "bilder/megafon.svg", alt: "Tegning: en megafon med lydbølger." },
+mal: ["Å kunne skille hovedpunkter fra detaljer", "Å kunne gjengi innhold med egne ord", "Å kunne tilpasse språket til mottakeren"],
+deler: [
+{ tittel: "Oppskriften", blokker: [
+  { type: "kort", tittel: "Slik løser du del 2", kort: [
+    { ikon: "bilder/ikon/hvem.svg", tittel: "Hvem er du?", tekst: "Oppgaven gir deg ofte en rolle. Hvem skriver du som, og hvem leser?" },
+    { ikon: "bilder/ikon/blink.svg", tittel: "Noter stikkord", tekst: "Skriv ned hovedpunktene. Ikke hele setninger." },
+    { ikon: "bilder/ikon/piler.svg", tittel: "Si det selv", tekst: "Skriv med egne ord. “She said that …” i stedet for å sitere." },
+    { ikon: "bilder/ikon/klokke.svg", tittel: "150–200 ord", tekst: "Kort og ryddig. Ta med din egen mening hvis oppgaven ber om det." }] }] },
+{ tittel: "Hør samtalen", blokker: [
+  { type: "task", tittel: "Task", tekst: ["In this conversation, Leo talks to his aunt about moving into a flat near his workplace.", "Imagine you are Leo's aunt. Write a message to Leo's father (your brother) including the main points made in the conversation and your own opinion on the matter."], ord: "150–200 words" },
+  { type: "lytt", id: "l1", tittel: "A Place of My Own", stemmer: { Leo: "mann-gb", Aunt_Carol: "kvinne-gb" }, linjer: [
+    ["Leo", "Aunt Carol, can I ask you something? But you can't laugh."],
+    ["Aunt_Carol", "I never laugh. Well, hardly ever. What is it?"],
+    ["Leo", "I want to move out. There's a small flat above the garage where I work, and my boss says I can rent it from August."],
+    ["Aunt_Carol", "Move out? You're only seventeen, love."],
+    ["Leo", "I'll be eighteen in June. And I spend three hours on the bus every single day. Three hours! I'm so tired that I fall asleep over my dinner."],
+    ["Aunt_Carol", "That is a lot of travelling. But what about money? Rent, food, electricity?"],
+    ["Leo", "I've made a budget. The rent is low, and I've already saved enough for the first three months."],
+    ["Aunt_Carol", "I'm impressed. And who's going to do your washing?"],
+    ["Leo", "Me. I do know how a washing machine works."],
+    ["Aunt_Carol", "Hmm. What worries me is that your boss would be your landlord too. If you fall out with him at work, you could lose your home as well."],
+    ["Leo", "I hadn't thought of that."],
+    ["Aunt_Carol", "Have you told your dad?"],
+    ["Leo", "No. He'll just say no. Could you talk to him? Please?"],
+    ["Aunt_Carol", "I'll write to him. But you must show him that budget yourself. And you come home for dinner on Sundays, flat or no flat."],
+    ["Leo", "Deal."]] },
+  { type: "skriv", nb: true, id: "n1", q: "Notater mens du lytter: Hva vil Leo? Hvorfor? Hva er tanten bekymret for? Hva blir de enige om?", rader: 5 },
+  { type: "sorter", id: "s1", q: "Hovedpunkt eller detalj?", kategorier: ["Hovedpunkt", "Detalj"], saker: [
+    ["Leo wants to rent a flat near work from August.", 0, "Hele samtalen handler om dette."],
+    ["He travels three hours by bus every day.", 0, "Dette er grunnen hans."],
+    ["He knows how a washing machine works.", 1, "Morsomt, men ikke nødvendig."],
+    ["His boss would also be his landlord.", 0, "Dette er den viktigste innvendingen."],
+    ["He has saved money for the first three months.", 0, "Faren vil spørre om økonomi."],
+    ["Aunt Carol hardly ever laughs.", 1]] }] },
+{ tittel: "Si det videre", blokker: [
+  { type: "husk", tittel: "Fra direkte til indirekte tale", tekst: "Leo: “I want to move out.”  →  Leo told me that he wants to move out.\nLeo: “I've made a budget.”  →  He says he has made a budget.\nCarol: “Have you told your dad?”  →  I asked him if he had told you." },
+  { type: "flervalg", id: "k1", q: "“Who's going to do your washing?” How can Aunt Carol report this?", valg: ["I asked him who is going to do your washing?", "I asked him who was going to do his washing.", "I said who does his washing."], riktig: 1, hvorfor: "Verbet går til fortid, “your” blir “his”, og spørsmålstegnet blir borte." },
+  { type: "flervalg", id: "k2", q: "Which opening suits a message to your brother?", valg: ["Dear Sir, I am writing to inform you of a conversation.", "Hi Martin, I had a chat with Leo today, and there is something you should know.", "In this text I will write about driving and moving out."], riktig: 1, hvorfor: "Vennlig, direkte og tilpasset en i familien." },
+  { type: "skriv", id: "t1", q: "Write Aunt Carol's message to Leo's father. Include the main points and your own opinion.", rader: 10, ord: "150–200", startere: ["Hi Martin,", "Leo told me that", "His main reason is that", "What worries me is", "In my opinion,", "We agreed that"] },
+  { type: "modell", tekst: ["Hi Martin,\n\nI had a chat with Leo today, and I promised to write to you. He wants to move out! There is a small flat above the garage where he works, and his boss has offered to rent it to him from August, when he will be eighteen.",
+    "His main reason is the travelling. He spends three hours on the bus every day, and he is exhausted. To be fair, he has thought it through. He has made a budget and saved enough money for the first three months.",
+    "I do have one worry, though. His boss would also be his landlord, so if they fall out, Leo could lose both his job and his home. He had not considered that.",
+    "Personally, I think you should let him try. He is more responsible than we were at that age. But ask for a proper contract, so he is protected. I told him to show you the budget himself, and he has promised to come home for dinner every Sunday.\n\nPlease don't say no straight away!\n\nCarol"],
+    merk: ["Alle hovedpunktene er med, men ikke vaskemaskinen.", "Meningen hennes kommer tydelig fram: “Personally, I think …”", "Språket passer til en bror: “Please don't say no straight away!”"] }] },
+{ tittel: "Fagtekst til kunde", blokker: [
+  { type: "husk", tittel: "En annen variant", tekst: "Oppgaven kan også gå ut på å forklare en faglig tekst på en enklere måte. Da må du bytte ut fagordene og ta med det mottakeren trenger å gjøre." },
+  { type: "vedlegg", id: "v1", sjanger: "Safety information", tittel: "Handling of cloths used with linseed oil", avsnitt: [
+    "Cloths saturated with linseed oil may self-heat as the oil oxidises. If cloths are left in a pile, the heat cannot escape, and spontaneous combustion may occur within hours.",
+    "Used cloths must never be discarded in ordinary waste bins or left folded. Lay cloths flat outdoors, away from combustible material, until completely dry, or submerge them in water in a sealed metal container.",
+    "Keep out of reach of children."],
+    ord: [["saturated", "gjennomvåt"], ["oxidise", "reagere med oksygen"], ["spontaneous combustion", "selvantenning"], ["discard", "kaste"], ["submerge", "senke ned i væske"]] },
+  { type: "fyll", id: "f1", q: "Which simple word could replace “discarded”?", svar: ["thrown away", "thrown", "thrown out", "throw away"], hint: "Two words: thrown …" },
+  { type: "flervalg", id: "k3", q: "What does the customer need to know most of all?", valg: ["That the oil oxidises", "That used cloths can start burning by themselves", "That linseed oil is good for wood"], riktig: 1, hvorfor: "Start med faren, og si så hva kunden skal gjøre." },
+  { type: "skriv", id: "t2", q: "You have oiled a customer's table, and she wants to do it herself next time. Write her a short message and explain how to handle the cloths safely. Use simple words.", rader: 7, ord: "80–120", startere: ["Before you start, please", "The most important thing is", "This is because", "Never", "Instead, you should"] }] },
+{ tittel: "Sjekk svaret", blokker: [
+  { type: "sjekk", id: "c1", punkter: ["Jeg har skrevet som den personen oppgaven sier", "Alle hovedpunktene er med, og små detaljer er ute", "Jeg har brukt egne ord", "Min egen mening er med, hvis oppgaven ber om det", "Språket passer til mottakeren", "Teksten er på 150–200 ord"] }] },
+] };

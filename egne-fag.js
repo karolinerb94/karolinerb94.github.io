@@ -44,6 +44,109 @@ const EGNE_FAG = [
         "navn": "Culture and society",
         "tekst": "The English-speaking world.",
         "ressurser": []
+      },
+      {
+        "id": "robust-til-eksamen",
+        "navn": "Robust til eksamen",
+        "tekst": "Øv til skriftlig eksamen i engelsk på vg1 yrkesfag (ENG1009). Rommene er bygd opp etter eksamen våren 2026. Tekstene du øver på, er nye og laget med kunstig intelligens (AI).",
+        "ressurser": [
+          {
+            "gruppe": "Start her",
+            "type": "Øving",
+            "tittel": "Slik er prøven",
+            "tekst": "De fire delene, tiden, hjelpemidlene og verbene i oppgavene.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/slik-er-proven.html",
+            "miniatyr": "bilder/oppgaveark.svg"
+          },
+          {
+            "gruppe": "Del 1: Lytting og lesing (ca. 33 %)",
+            "type": "Øving",
+            "tittel": "Lytt og velg",
+            "tekst": "Fem opptak: beskjeder, en samtale og en tabell. Unngå de vanligste fellene.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/lytting.html",
+            "miniatyr": "bilder/hodetelefoner.svg"
+          },
+          {
+            "gruppe": "Del 1: Lytting og lesing (ca. 33 %)",
+            "type": "Øving",
+            "tittel": "Les og forstå",
+            "tekst": "Korte tekster og en annonse. Finn ut hvorfor tre av fire svar er feil.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/lesing.html",
+            "miniatyr": "bilder/lupe-tekst.svg"
+          },
+          {
+            "gruppe": "Del 1: Lytting og lesing (ca. 33 %)",
+            "type": "Øving",
+            "tittel": "Ord i sammenheng",
+            "tekst": "Finn uttrykket, velg riktig ord og sett avsnittene i rekkefølge.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/ord-i-sammenheng.html",
+            "miniatyr": "bilder/aapen-bok.svg"
+          },
+          {
+            "gruppe": "Del 2 og 3: Videreformidling og samhandling (ca. 33 %)",
+            "type": "Oppgave",
+            "tittel": "Videreformidling",
+            "tekst": "Hør en samtale, og skriv det viktigste til en annen. Forklar en fagtekst til en kunde.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/videreformidling.html",
+            "miniatyr": "bilder/megafon.svg"
+          },
+          {
+            "gruppe": "Del 2 og 3: Videreformidling og samhandling (ca. 33 %)",
+            "type": "Oppgave",
+            "tittel": "Samhandling",
+            "tekst": "Les en tråd, og skriv neste innlegg. Vær høflig enig og uenig.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/samhandling.html",
+            "miniatyr": "bilder/innlegg.svg"
+          },
+          {
+            "gruppe": "Del 4: Skriftlig produksjon (ca. 33 %)",
+            "type": "Oppgave",
+            "tittel": "Svar på en stillingsannonse",
+            "tekst": "Vis ferdighetene dine med eksempler, i formelt språk.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/jobbsoknad.html",
+            "miniatyr": "bilder/epost.svg"
+          },
+          {
+            "gruppe": "Del 4: Skriftlig produksjon (ca. 33 %)",
+            "type": "Oppgave",
+            "tittel": "Skriv om yrket ditt",
+            "tekst": "Fagord, ferdigheter og refleksjon over egen utvikling.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/yrket-mitt.html",
+            "miniatyr": "bilder/verktoy.svg"
+          },
+          {
+            "gruppe": "Del 4: Skriftlig produksjon (ca. 33 %)",
+            "type": "Oppgave",
+            "tittel": "Drøft et samfunnstema",
+            "tekst": "Kunstig intelligens i arbeidslivet: oversikt, to sider av saken, kilder og råd.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/drofting.html",
+            "miniatyr": "bilder/tenke.svg"
+          },
+          {
+            "gruppe": "Språk og sjekk",
+            "type": "Øving",
+            "tittel": "Språkverkstedet",
+            "tekst": "Verb, falske venner, their/there/they're og bindeord.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/spraakverkstedet.html",
+            "miniatyr": "bilder/blyant-nokkel.svg"
+          },
+          {
+            "gruppe": "Språk og sjekk",
+            "type": "Øving",
+            "tittel": "Sjekk teksten før du leverer",
+            "tekst": "Avsnitt, variasjon og sjekklister til hver del.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/sjekk-teksten.html",
+            "miniatyr": "bilder/sjekkliste.svg"
+          },
+          {
+            "gruppe": "Øvingssett: hele prøven",
+            "type": "Prøve",
+            "tittel": "Øvingssett: hele prøven",
+            "tekst": "22 nye oppgaver bygd opp som eksamen, med knapp som retter del 1.",
+            "lenke": "kolleger/engelsk/robust-til-eksamen/rom/ovingssett.html",
+            "miniatyr": "bilder/kalender.svg"
+          }
+        ]
       }
     ]
   },

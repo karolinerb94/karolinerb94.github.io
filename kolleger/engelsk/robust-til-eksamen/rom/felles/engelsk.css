@@ -1,0 +1,48 @@
+/* Tillegg til eksamen.css for engelskrommene */
+:root{--farge:#6b2a6e}
+.lytt{background:#f5ebf5;border:2px solid #dcc0de;border-radius:14px;padding:10px 20px 14px;margin:0 0 12px}
+.lytt .sjanger{display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--farge)}
+.lytt h3,.del .lytt h3{margin:2px 0 10px}
+.lyttrad{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lyttrad button{margin:0}
+.lyttrad .fart{font-size:.95rem;margin-left:6px}
+.lyttrad select{padding:6px 10px}
+.lytt progress{display:block;width:100%;height:10px;margin:12px 0 4px;accent-color:var(--farge)}
+.lytt details,.modell{margin-top:8px}
+.lytt summary,.modell summary{cursor:pointer;color:#12525c;text-decoration:underline}
+.lytt details p{margin:6px 0}
+.lesetekst{margin-top:22px}
+.modell{background:#e9f3ec;border-radius:14px;padding:12px 18px;margin:0 0 12px}
+.modell p{white-space:pre-line}
+.modell ul{margin:4px 0;padding-left:22px}
+.traad .innlegg{border-top:1px solid #d9c8a9;padding:10px 0 2px}
+.traad .innlegg.svar{margin-left:20px;border-left:4px solid #dcc0de;border-top:0;padding-left:14px;margin-top:10px}
+.traad .innlegg p{margin:4px 0 8px}
+.annonse{margin:0 0 14px;background:#12363d;color:#fff;border-radius:14px;padding:18px 20px;text-align:center}
+.annonse p{margin:4px 0}
+.annonse .stor{font:800 1.7rem/1.15 "Overskrift",system-ui,sans-serif;color:#ffc857}
+.annonsebokser{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:14px 0}
+.annonsebokser>div{background:#fffdf6;color:var(--blekk);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.annonsebokser h4{margin:0 0 4px;color:var(--farge);font-size:1.05rem}
+.annonse .bunn{font-size:.9rem}.annonse .kilde{font-size:.8rem;margin-top:10px}
+.del h3.liten{font-size:1.05rem;margin:4px 0}
+.frasetekst{line-height:2.2}
+.frasedel{margin:0;padding:2px 5px;border:1px solid transparent;border-bottom:2px dotted #a37ba6;border-radius:6px;background:none;color:var(--blekk);font-weight:400;text-align:left}
+.frasedel:hover{background:#f5ebf5}
+.frasedel[aria-pressed=true]{background:var(--farge);color:#fff;border-color:var(--farge)}
+.velgtekst{line-height:2.5;margin:4px 0;white-space:pre-line}
+.velgtekst select{padding:4px 8px;max-width:100%}
+.velgtekst select.ja{border-color:#1f6b2a;background:#e4f4e6}.velgtekst select.nei{border-color:#a3271c;background:#fbe9e7}
+.rulle{overflow-x:auto}
+.matrise{border-collapse:collapse;width:100%;font-size:.95rem}
+.matrise th,.matrise td{border:1px solid #dfcde0;padding:8px;text-align:center}
+.matrise thead th{background:#f5ebf5}
+.matrise tbody th{text-align:left}
+.matrise input{width:22px;height:22px;accent-color:var(--farge)}
+.gitt{background:#f5ebf5;border-radius:10px;padding:10px 14px;margin:6px 0}
+.rekke{margin:0;padding-left:26px}
+.rekke li{margin:8px 0}
+.rekke li::marker{font-weight:700}
+.rekke li p{margin:0 0 6px}
+.rekke button{padding:2px 14px;margin:0 6px 0 0}
+.rekke button:disabled{opacity:.35;cursor:default}

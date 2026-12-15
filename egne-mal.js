@@ -215,3 +215,85 @@ Object.assign(KOMPETANSEMAL, {
     }
   ]
 });
+
+// Mål øverst på siden Engelsk / Robust til eksamen
+TEMAMAL["engelsk/robust-til-eksamen"] = [
+  {
+    "mal": "lytte til, forstå og bruke fagterminologi muntlig og skriftlig i arbeidssituasjoner",
+    "jeg": "Å kunne forstå engelsk tale og bruke fagord fra yrket mitt",
+    "eks": [
+      [
+        "Del 1",
+        "Høre en samtale på et verksted og finne ut hva som gikk galt."
+      ],
+      [
+        "Del 4",
+        "Presentere yrket ditt for en som ikke kjenner det."
+      ]
+    ]
+  },
+  {
+    "mal": "lese, diskutere og reflektere over innhold og virkemidler i ulike typer tekster, inkludert selvvalgte tekster",
+    "jeg": "Å kunne lese korte tekster nøye og forstå det som står mellom linjene",
+    "eks": [
+      [
+        "Del 1",
+        "Finne ut hvordan en person har det, selv om det ikke står rett ut."
+      ]
+    ]
+  },
+  {
+    "mal": "lese og sammenfatte faglig innhold fra engelskspråklig dokumentasjon",
+    "jeg": "Å kunne gi det viktigste i en fagtekst videre med enkle ord",
+    "eks": [
+      [
+        "Del 2",
+        "Forklare en sikkerhetsregel til en kunde."
+      ]
+    ]
+  },
+  {
+    "mal": "gjøre rede for andres argumentasjon og bruke og følge opp andres innspill i samtaler og diskusjoner om yrkesrelevante emner",
+    "jeg": "Å kunne vise til hva andre mener, og svare dem",
+    "eks": [
+      [
+        "Del 3",
+        "Skrive neste innlegg i en tråd om sikkerhet på jobb."
+      ]
+    ]
+  },
+  {
+    "mal": "uttrykke seg nyansert og presist med flyt og sammenheng, idiomatiske uttrykk og varierte setningsstrukturer tilpasset formål, mottaker og situasjon",
+    "jeg": "Å kunne tilpasse språket til den som skal lese",
+    "eks": [
+      [
+        "Del 2",
+        "Skrive en uformell melding til en i familien."
+      ],
+      [
+        "Del 4",
+        "Skrive en formell søknad."
+      ]
+    ]
+  },
+  {
+    "mal": "bruke ulike kilder på en kritisk, hensiktsmessig og etterrettelig måte",
+    "jeg": "Å kunne vurdere kilder og oppgi dem riktig",
+    "eks": [
+      [
+        "Del 4",
+        "Sammenligne en reklametekst og en artikkel om samme verktøy."
+      ]
+    ]
+  },
+  {
+    "mal": "vurdere og bearbeide egne tekster ut fra faglige kriterier og kunnskap om språk",
+    "jeg": "Å kunne finne og rette mine egne feil",
+    "eks": [
+      [
+        "Språk og sjekk",
+        "Gå gjennom teksten i tre runder før du leverer."
+      ]
+    ]
+  }
+];
