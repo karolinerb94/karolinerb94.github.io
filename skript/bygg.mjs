@@ -118,8 +118,10 @@ for (const fil of filer("kolleger").sort()) {
   }
   const grunn = path.posix.basename(fil, path.posix.extname(fil));
   const tittel = (endelse === ".html" && les(fil).match(/<title>([^<]*)<\/title>/i)?.[1].trim()) || grunn.replace(/-/g, " ");
+  // Beskrivelsen hentes fra <meta name="description" content="..."> i HTML-filen hvis den finnes
+  const tekst = (endelse === ".html" && les(fil).match(/<meta name="description" content="([^"]*)"/i)?.[1].trim()) || "Lagt ut av en kollega.";
   const lenke = url(fil);
-  del.ressurser.push({ type: TYPER[endelse], tittel, tekst: "Lagt ut av en kollega.", lenke });
+  del.ressurser.push({ type: TYPER[endelse], tittel, tekst, lenke });
   if (endelse === ".html") {
     const dir = path.posix.dirname(fil);
     const med = [fil, path.posix.join(dir, grunn)].filter(f => fs.existsSync(f)).map(f => path.posix.relative(dir, f));
