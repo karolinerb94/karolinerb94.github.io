@@ -1062,7 +1062,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   const tlMsg = (t) => { $('#tlMsg').textContent = t || ''; };
 
   function saveProject() { lsSet('podkast.project.v1', JSON.stringify({ tracks: P.tracks, sel: TL.selTrack, pps: TL.pps })); }
-  function afterChange() { saveProject(); renderHeads(); updateButtons(); resizeTL(); }
+  function afterChange() { saveProject(); renderHeads(); updateButtons(); resizeTL(true); }
   function commit(before) { undoStack.push(before); if (undoStack.length > 60) undoStack.shift(); redoStack.length = 0; afterChange(); }
   function restore(json) {
     P.tracks = JSON.parse(json);
@@ -1096,7 +1096,13 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     P.tracks.forEach((tr) => {
       const row = document.createElement('div'); row.className = 'thead' + (tr.id === TL.selTrack ? ' sel' : '');
       row.style.height = ROWH + 'px'; row.style.borderLeftColor = tr.color;
-      row.addEventListener('pointerdown', () => { if (TL.selTrack !== tr.id) { TL.selTrack = tr.id; renderHeads(); saveProject(); drawTL(); } });
+      row.addEventListener('pointerdown', () => {
+        if (TL.selTrack === tr.id) return;
+        // Bytt bare markering her. Bygges raden på nytt, mister knappen/skyveren trykket.
+        TL.selTrack = tr.id;
+        Array.from(box.querySelectorAll('.thead')).forEach((h) => h.classList.toggle('sel', h === row));
+        saveProject(); drawTL();
+      });
       const name = document.createElement('input'); name.type = 'text'; name.value = tr.name; name.maxLength = 24; name.setAttribute('aria-label', 'Navn på sporet');
       name.addEventListener('change', () => { tr.name = name.value.trim() || tr.name; saveProject(); });
       const r2 = document.createElement('div'); r2.className = 'r2';
@@ -1127,12 +1133,14 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   });
 
   // ----- Tegning -----
-  function resizeTL() {
+  // keepView: behold utsnittet, så ingen spor ser ut til å flytte seg når et klipp endres
+  function resizeTL(keepView) {
     const d = window.devicePixelRatio || 1, W = Math.max(200, tlScroll.clientWidth || 300), H = RULER + P.tracks.length * ROWH;
     tlc.style.width = W + 'px'; tlc.style.height = H + 'px';
     tlc.width = Math.round(W * d); tlc.height = Math.round(H * d);
     TL.d = d; TL.W = W; TL.H = H;
-    setSpan(Math.max(totalDur() + 30, W / TL.pps + 10) * TL.pps);
+    const span = Math.max(totalDur() + 30, W / TL.pps + 10) * TL.pps;
+    setSpan(keepView === true ? Math.max(span, tlScroll.scrollLeft + W) : span);
     drawTL();
   }
   function setSpan(px) { TL.spanPx = Math.ceil(px); tlSpacer.style.width = TL.spanPx + 'px'; }
@@ -1318,9 +1326,10 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
   $('#tlRedo').addEventListener('click', redo);
 
   // ----- Pekerhåndtering (klikk, dra klipp, panorer) -----
-  function snapTime(t, clip) {
-    const th = 8 / TL.pps, pts = [0, TL.playhead];
-    allClips().forEach((c) => { if (c !== clip) { pts.push(c.start, c.start + c.len); } });
+  // Klippet festes bare til start, spillehodet og klipp på samme spor – ikke til andre spor
+  function snapTime(t, clip, track) {
+    const th = 6 / TL.pps, pts = [0, TL.playhead];
+    track.clips.forEach((c) => { if (c !== clip) { pts.push(c.start, c.start + c.len); } });
     let best = t, bd = th;
     for (const p of pts) {
       const d1 = Math.abs(t - p); if (d1 < bd) { bd = d1; best = p; }
@@ -1356,22 +1365,45 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
     if (dr.type === 'pan') {
       const dx = e.clientX - dr.cx;
       if (Math.abs(dx) > 4) dr.moved = true;
-      if (dr.moved) tlScroll.scrollLeft = dr.sl - dx;
+      // Med mus rulles det med rullefelt/styreflate. Dra på tomt felt skal ikke skyve alle sporene.
+      if (dr.moved && e.pointerType === 'touch') tlScroll.scrollLeft = dr.sl - dx;
       return;
     }
     if (dr.type === 'clip') {
       if (!dr.moved && Math.hypot(p.x - dr.x0, p.y - dr.y0) < 5) return;
-      dr.moved = true;
+      dr.moved = true; dr.px = p.x; dr.py = p.y; dr.free = e.altKey;
       if (PB.playing) stopTL();
-      dr.clip.start = snapTime(p.t - dr.grab, dr.clip);
-      const row = Math.max(0, Math.min(P.tracks.length - 1, Math.floor((p.y - RULER) / ROWH))), nt = P.tracks[row];
-      if (nt && nt !== dr.track) { dr.track.clips = dr.track.clips.filter((c) => c !== dr.clip); nt.clips.push(dr.clip); dr.track = nt; TL.selTrack = nt.id; }
-      const ex = (dr.clip.start + dr.clip.len) * TL.pps - tlScroll.scrollLeft;
-      if (ex > TL.W - 10) tlScroll.scrollLeft += 12; else if (p.x < 10 && tlScroll.scrollLeft > 0) tlScroll.scrollLeft -= 12;
-      setSpan(Math.max(totalDur() + 30, TL.W / TL.pps + 10) * TL.pps);
-      drawTL();
+      moveClip(dr);
+      if (!dr.raf && edgeSpeed(dr)) dr.raf = requestAnimationFrame(() => autoScroll(dr));
     }
   });
+  // Flytter bare klippet som dras. Ingen andre klipp endres.
+  function moveClip(dr) {
+    const cur = P.tracks.indexOf(dr.track), top = RULER + cur * ROWH, slack = 12;
+    if (dr.py < top - slack || dr.py > top + ROWH + slack) {
+      const row = Math.max(0, Math.min(P.tracks.length - 1, Math.floor((dr.py - RULER) / ROWH))), nt = P.tracks[row];
+      if (nt !== dr.track) { dr.track.clips = dr.track.clips.filter((c) => c !== dr.clip); nt.clips.push(dr.clip); dr.track = nt; TL.selTrack = nt.id; }
+    }
+    const t = Math.max(0, (dr.px + tlScroll.scrollLeft) / TL.pps - dr.grab);
+    dr.clip.start = dr.free ? t : snapTime(t, dr.clip, dr.track);
+    const need = (dr.clip.start + dr.clip.len + 30) * TL.pps;
+    if (need > TL.spanPx) setSpan(need); // bare utvid: krymping midt i et drag forskyver hele visningen
+    drawTL();
+  }
+  // Rull bare når klippet dras mot kanten, ikke når det tilfeldigvis gripes nær den
+  function edgeSpeed(dr) {
+    const Z = 30;
+    if (dr.px > TL.W - Z && dr.px > dr.x0 + 5) return Math.min(14, 2 + (dr.px - TL.W + Z) / 4);
+    if (dr.px < Z && dr.px < dr.x0 - 5 && tlScroll.scrollLeft > 0) return -Math.min(14, 2 + (Z - dr.px) / 4);
+    return 0;
+  }
+  function autoScroll(dr) {
+    dr.raf = 0;
+    if (TL.drag !== dr) return;
+    const v = edgeSpeed(dr); if (!v) return;
+    tlScroll.scrollLeft += v; moveClip(dr);
+    dr.raf = requestAnimationFrame(() => autoScroll(dr));
+  }
   function endDrag(e) {
     const dr = TL.drag; TL.drag = null; if (!dr) return;
     try { tlc.releasePointerCapture(e.pointerId); } catch (err) {}
@@ -1552,7 +1584,7 @@ a.length>D&&(D=a.length,p=0|1.25*D+7200,r=new Int8Array(p));a=u.lame_encode_buff
       stopTL();
       for (const t of await all('takes')) await del('takes', t.id);
       Array.from(srcCache.keys()).filter((k) => k.indexOf('take:') === 0).forEach((k) => srcCache.delete(k));
-      P.tracks = defaultTracks(); TL.sel = null; TL.selTrack = P.tracks[0].id; TL.playhead = 0;
+      P.tracks = defaultTracks(); TL.sel = null; TL.selTrack = P.tracks[0].id; TL.playhead = 0; tlScroll.scrollLeft = 0;
       undoStack.length = 0; redoStack.length = 0;
       WF.bars = []; WF.mode = 'idle'; TL.live = null;
       afterChange(); tlMsg('Alt er slettet. Tidslinjen er tom.');
