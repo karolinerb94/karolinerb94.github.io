@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Læringssti i retorikk</title>
+<meta name="claude:search" content="Interaktiv læringssti i norsk om retorikk for elever på elektro og datateknologi. Eleven teller forsøk på påvirkning i sosiale medier, lærer etos, logos og patos, sorterer påstander, tenker kritisk, analyserer en reklame, får råd om å overtale, skriver og fargemarkerer egen tekst og vurderer seg selv. Fargerik, dysleksivennlig og med opplesing, ordliste og ett steg om gangen. Også kalt undervisningsopplegg eller selvstudium i retorisk analyse.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5.3.1/index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1c1023);--ink:light-dark(#24122e,#f5edf8);--s:#1f4fa0;--soft:color-mix(in srgb,var(--s) 13%,var(--bg));--line:light-dark(#75637f,#a593af);--etos:light-dark(#6a1f8c,#d9a8f0);--logos:light-dark(#006d7a,#6fd6e0);--patos:light-dark(#a34a00,#ffb074);--on:light-dark(#fff,#1c1023)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.7 var(--ff,Lexend),Verdana,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(2.125rem,6vw,3.25rem);line-height:1.05;margin:0 0 14px}h2{font-size:clamp(1.75rem,4vw,2.375rem);line-height:1.1;margin:0 0 12px}h3{font-size:1.25rem;line-height:1.3;margin:32px 0 8px}
+p{max-width:60ch;margin:0 0 14px}li{margin-bottom:6px}a{color:var(--logos)}
+.etos{--c:var(--etos)}.logos{--c:var(--logos)}.patos{--c:var(--patos)}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--c,var(--ink));border-radius:8px;background:transparent;cursor:pointer}
+button[aria-pressed=true],.main{background:var(--c,var(--ink));color:var(--on)}
+:focus-visible{outline:3px solid var(--patos);outline-offset:2px}
+textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:1rem}textarea{min-height:76px;resize:vertical;display:block}[hidden]{display:none!important}
+label.q{display:block;margin:0 0 18px;background:var(--soft);padding:14px 16px;border-radius:12px}label.q span{display:block;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.two{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.done{display:flex;gap:12px;align-items:center;margin-top:28px;font-weight:600;min-height:44px;cursor:pointer}input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--logos)}
+.ic{width:1.25em;height:1.25em;fill:currentColor;vertical-align:-.25em;margin-right:.35em;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:40px 0 12px}.hh h3{margin:0;flex:0 1 auto;font-size:1.4rem}.hh .b{width:46px;height:46px;border-radius:50%;background:var(--s);color:var(--st);display:grid;place-items:center;flex:none}.hh .b .ic{margin:0;width:26px;height:26px}
+.ly{padding:6px 14px;font-size:1rem;border-radius:22px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-etos" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12V4zM10.700 16.500l7-7-1.900-1.900-5.100 5.100-2.500-2.500-1.900 1.900z"/></symbol>
+<symbol id="i-logos" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 1h4l.6 3 2 .9L19.200 3.200 22 6l-1.700 2.600.8 2 2.900.4v3l-3 .7-.8 2L22 19.200 19.200 22l-2.600-1.700-2 .8L14 24h-4l-.6-2.900-2-.8L4.800 22 2 19.200l1.700-2.500-.8-2L0 14v-3l2.900-.5.8-2L2 6l2.800-2.800 2.600 1.700 2-.9zM12 8a4.500 4.500 0 100 9 4.500 4.500 0 000-9z"/></symbol>
+<symbol id="i-patos" viewBox="0 0 24 24"><path d="M12 22C3 15 1 11.500 1 8a6 6 0 0111-3.300A6 6 0 0123 8c0 3.500-2 7-11 14z"/></symbol>
+<symbol id="i-folk" viewBox="0 0 24 24"><circle cx="7.500" cy="7" r="4"/><circle cx="17" cy="8" r="3.300"/><path d="M0 21c0-6 3-9 7.500-9s7.500 3 7.500 9zM16.700 21c0-3.500-.8-6-2.200-8 5-1.500 9.500 1.500 9.500 8z"/></symbol>
+<symbol id="i-skriv" viewBox="0 0 24 24"><path d="M2 22l1.500-6L16 3.500l4.500 4.500L8 20.500zM17.500 2l1-1c1-1 5.500 3.500 4.500 4.500l-1 1z"/></symbol>
+<symbol id="i-se" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 1a9 9 0 017.300 14.200l6 6-2.200 2.200-6-6A9 9 0 1110 1zm0 3a6 6 0 100 12 6 6 0 000-12z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M9 21L1 13l3-3 5 5L20 3l3 3z"/></symbol>
+<symbol id="i-nei" viewBox="0 0 24 24"><path d="M5 2l7 7 7-7 3 3-7 7 7 7-3 3-7-7-7 7-3-3 7-7-7-7z"/></symbol>
+<symbol id="i-lytt" viewBox="0 0 24 24"><path d="M1 8h5l7-6v20l-7-6H1z"/><path d="M16 7c3 2 3 8 0 10M18.500 3.500c6 4 6 13 0 17" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+</defs></svg>
+<a class="skip" href="#hvorfor">Hopp til steg 1</a>
+<style>
+.skip{position:absolute;left:8px;top:-80px;background:#fff;color:#24122e;padding:12px;z-index:20}.skip:focus{top:8px}
+#hjelp{background:#ffd447;color:#24122e;border:0;--ink:#24122e;--patos:#24122e}#hjelp>summary{padding:10px max(5vw,16px)}#hjelp>div{padding:4px max(5vw,16px) 20px}
+#hjelp .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}#hjelp label span{display:block;font-weight:600}#hjelp select{background:#fff;color:#24122e;color-scheme:light;min-height:46px}#hjelp button{background:#fff;color:#24122e;align-self:end;min-height:46px}#hjelp button[aria-pressed=true]{background:#24122e;color:#fff}
+#hjelp dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 24px;margin:6px 0 0}#hjelp dt{font-weight:700}#hjelp dd{margin:0}
+#linjal{position:fixed;left:0;right:0;height:4.2rem;top:40vh;pointer-events:none;z-index:15;box-shadow:0 0 0 200vmax rgba(20,8,28,.5)}
+:root[data-bg=hvit]{--bg:#fff}:root[data-bg=krem]{--bg:#fdf0cf}:root[data-bg=bla]{--bg:#e2effc}:root[data-bg=hvit],:root[data-bg=krem],:root[data-bg=bla]{color-scheme:light}:root[data-bg=mork]{color-scheme:dark}
+:root[data-luft="1"] body{letter-spacing:.05em;word-spacing:.14em;line-height:2}
+</style>
+<details id="hjelp"><summary>Lesehjelp og ordliste</summary><div>
+<div class="set"><label for="v-str"><span>Tekststørrelse</span><select id="v-str"><option value="100">Vanlig</option><option value="115">Stor</option><option value="135">Større</option><option value="160">Størst</option></select></label>
+<label for="v-font"><span>Skrift</span><select id="v-font"><option value="">Lexend (lettlest)</option><option value="OpenDyslexic">OpenDyslexic</option><option value="Verdana">Verdana</option></select></label>
+<label for="v-bg"><span>Bakgrunn</span><select id="v-bg"><option value="">Automatisk</option><option value="hvit">Hvit</option><option value="krem">Krem</option><option value="bla">Lyseblå</option><option value="mork">Mørk</option></select></label>
+<button id="v-luft" aria-pressed="false">Mer luft i teksten</button><button id="v-linjal" aria-pressed="false">Leselinjal</button><button id="v-alle" aria-pressed="false">Vis alle steg samtidig</button></div>
+<p style="margin-top:16px">Trykk på «Lytt» ved en overskrift for å få teksten lest opp.</p>
+<h2 style="font-size:1.4rem;margin-top:18px">Ordliste</h2><dl>
+<div><dt>Retorikk</dt><dd>Kunsten å overbevise andre.</dd></div><div><dt>Appellform</dt><dd>En måte å påvirke på: etos, logos eller patos.</dd></div><div><dt>Virkemiddel</dt><dd>Noe avsenderen bruker for å få en effekt, som farge, ord eller musikk.</dd></div><div><dt>Avsender</dt><dd>Den som står bak budskapet.</dd></div><div><dt>Målgruppe</dt><dd>De som budskapet er laget for.</dd></div><div><dt>Formål</dt><dd>Det avsenderen vil oppnå.</dd></div><div><dt>Påstand</dt><dd>Noe som blir sagt, men som ikke er bevist ennå.</dd></div><div><dt>Etterprøvbar</dt><dd>Noe du kan sjekke om er sant.</dd></div><div><dt>Baktanke</dt><dd>En skjult hensikt.</dd></div><div><dt>Brødtekst</dt><dd>Den vanlige teksten under overskriften.</dd></div></dl>
+</div></details>
+<div id="linjal" hidden></div><div id="live" class="sr" aria-live="polite"></div>
+
+<style>
+.hero{background:#42105a;color:#fff;--ink:#fff;--on:#2a0a3a;--etos:#e0b3f5;--logos:#74dbe5;--patos:#ffb27a}
+.hero .in>svg{display:block;width:100%;height:auto;margin:8px 0}.hero path{fill:none;stroke-width:13;stroke-linecap:round;opacity:.22;transition:opacity .3s}.hero path.on{opacity:1}
+.hero text{font:600 22px Lexend,Verdana,sans-serif}#glow{transition:opacity .3s}@media(max-width:600px){.hero text{font-size:34px}}
+#msg{min-height:7em;max-width:none;font-size:1.125rem;margin-top:16px}#msg span{display:block;color:var(--c);margin-bottom:6px}
+</style>
+<header class="band hero"><div class="in">
+<p><a href="../../../#/norsk/retorikk" style="color:#fff;display:inline-block;padding:8px 0">← Sakprosa og retorikk</a></p>
+<h1>Retorikk: få folk med deg</h1>
+<p>Du skal overbevise en ny lærling om å jobbe spenningsløst. Koble til én og én appellform, og se når budskapet virkelig lyser.</p>
+<svg viewBox="0 0 900 250" role="img" aria-label="Tre ledninger merket etos, logos og patos går inn i en lyspære">
+<defs><radialGradient id="g"><stop offset="0" stop-color="#fff3c9"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient></defs>
+<text x="4" y="34" fill="#e0b3f5">Etos: troverdighet</text><text x="4" y="114" fill="#74dbe5">Logos: fornuft</text><text x="4" y="194" fill="#ffb27a">Patos: følelser</text>
+<path id="w-etos" stroke="#e0b3f5" d="M10 54H400C510 54 490 112 610 112"/><path id="w-logos" stroke="#74dbe5" d="M10 134H400C500 134 500 130 610 130"/><path id="w-patos" stroke="#ffb27a" d="M10 214H400C520 214 500 148 610 148"/>
+<circle id="glow" cx="750" cy="125" r="125" fill="url(#g)" opacity="0"/>
+<rect x="606" y="92" width="62" height="76" rx="8" fill="#b9afc0"/><g fill="#8b7f94"><rect x="618" y="92" width="7" height="76"/><rect x="634" y="92" width="7" height="76"/><rect x="650" y="92" width="7" height="76"/></g>
+<circle id="bulb" cx="750" cy="125" r="66" fill="#765086"/><rect x="664" y="100" width="36" height="50" fill="#b9afc0"/>
+<g fill="none" stroke="#42105a" stroke-width="5" stroke-linejoin="round"><polyline points="700,112 738,112 746,94 756,146 766,94 776,146 782,125"/><polyline points="700,138 728,138"/></g></svg>
+<div class="row" id="sw"><button class="etos" data-a="etos"><svg class="ic" aria-hidden="true"><use href="#i-etos"/></svg>Etos</button><button class="logos" data-a="logos"><svg class="ic" aria-hidden="true"><use href="#i-logos"/></svg>Logos</button><button class="patos" data-a="patos"><svg class="ic" aria-hidden="true"><use href="#i-patos"/></svg>Patos</button></div>
+<p id="msg" aria-live="polite"></p>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav a{flex:none;display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:24px;color:var(--ink);text-decoration:none;font-size:1rem;border:2px solid transparent}nav a i{width:2.1em;height:2.1em;border-radius:50%;background:var(--s);color:var(--st);display:grid;place-items:center;font-style:normal;font-weight:700}nav a[aria-current]{border-color:var(--ink);font-weight:700}@media(max-height:500px){nav{position:static!important}}
+</style>
+<nav aria-label="Steg i læringsstien"><a href="#hvorfor" style="--s:#1f4fa0;--st:#fff"><i>1</i><span>Hvorfor</span></a><a href="#appell" style="--s:#9c1f63;--st:#fff"><i>2</i><span>Appellformer</span></a><a href="#kritisk" style="--s:#256029;--st:#fff"><i>3</i><span>Kritisk tenkning</span></a><a href="#analyse" style="--s:#a92a1c;--st:#fff"><i>4</i><span>Analyse</span></a><a href="#mester" style="--s:#ffd447;--st:#24122e"><i>5</i><span>Mesterovertaler</span></a><a href="#praksis" style="--s:#3d3796;--st:#fff"><i>6</i><span>Praksis</span></a><a href="#vurdering" style="--s:#ffb8cf;--st:#24122e"><i>7</i><span>Egenvurdering</span></a></nav>
+
+<style>
+#stand label.q,#tell>div,#tell label.q{display:flex!important;flex-wrap:wrap}#stand span{flex:1 1 11em}#stand select{flex:0 1 9.5em}#tell label.q{flex:1 1 11.5em;flex-wrap:nowrap}#tell label span{flex:1}#tell input{flex:0 0 4em;width:4em}#tell button{flex:0 0 48px}
+.sh{background:var(--s);color:var(--st);padding:24px max(5vw,16px);--ink:var(--st);--on:var(--s);--patos:var(--st)}.sh .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}.sh .in>svg{width:clamp(110px,26vw,230px);height:auto;flex:none}.sh .in>div{flex:1 1 11rem}section{--soft:color-mix(in srgb,var(--s) 16%,var(--bg))}.sh p{margin:0 0 4px;font-weight:600}.sh h2{overflow-wrap:break-word}.sh h2:focus{outline:none}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px;border-top:3px solid var(--s);padding-top:20px}.pn a{display:flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:26px;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}.pn .nx{background:var(--s);color:var(--st);border-color:var(--s);margin-left:auto}
+@media(max-width:600px){.sh .in{gap:10px}.sh h2{font-size:min(1.6rem,8.5vw)}}
+</style>
+<main>
+<section id="hvorfor" style="--s:#1f4fa0;--st:#fff" aria-labelledby="h-hvorfor"><div class="sh"><div class="in"><div><p>Steg 1 av 7</p><h2 id="h-hvorfor" tabindex="-1">1. Hvorfor lære retorikk?</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="6" width="80" height="140" rx="13" fill="#12264d"/><rect x="69" y="17" width="66" height="116" rx="4" fill="#e8f1ff"/><rect x="75" y="24" width="54" height="44" fill="#ffd447"/><path d="M75 68l18-22 13 13 9-9 14 18z" fill="#e0662b"/><g fill="#9db7e0"><rect x="75" y="76" width="54" height="6" rx="3"/><rect x="75" y="88" width="36" height="6" rx="3"/></g><rect x="75" y="104" width="54" height="20" rx="10" fill="#9c1f63"/><path d="M6 34h48v30H36l-10 11V64H6z" fill="#ffb8cf"/><path d="M30 60c-11-8-10-17-4-18q3 0 4 4 1-4 4-4c6 1 7 10-4 18z" fill="#a92a1c"/><path d="M150 70h46v32h-24l-10 11v-11h-12z" fill="#fff"/><path d="M162 92V81h5l5-7 3 3-1 5h10l-3 12h-12z" fill="#1f4fa0"/></svg></div></div><div class="band"><div class="in">
+<div class="two"><div><p>Retorikk handler om å gjøre seg forstått og å overbevise. Du bruker det når du forklarer en kunde hvorfor det gamle sikringsskapet bør byttes, og når du skal få kollegaer til å følge en rutine.</p><p>Kan du retorikk, blir du også en mer kritisk mottaker. Du ser hva andre gjør for å påvirke deg.</p></div>
+<div><b>Etter læringsstien skal du kunne</b><ul><li>forstå og bruke etos, patos og logos</li><li>stille kritiske spørsmål til det du hører og leser</li><li>gjenkjenne og vurdere retoriske virkemidler i en tekst</li><li>utforme en retorisk tekst som passer sjangeren og formålet</li><li>argumentere overbevisende, skriftlig og muntlig</li></ul></div></div>
+<label class="q"><span>Tenk først: Når ble du sist overbevist om noe? Hva var det som virket?</span><textarea id="t-start"></textarea></label>
+<style>
+#tell>div{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}#tell label.q{padding:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:8px;align-items:center;margin:0}#tell label span{margin:0}#tell input{width:100%;min-height:44px;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:1.125rem}#tell button{padding:0;font-size:1.375rem}#sum{font-size:1.25rem;font-weight:600;margin:14px 0 20px}
+</style><h3>Øvingsoppgave: Hvem prøver å overtale deg?</h3>
+<p>Åpne et sosialt medium du bruker til vanlig, og scroll som du pleier i fem minutter. Legg merke til hver gang noen prøver å få deg til å kjøpe, mene eller gjøre noe. Tell underveis. Bruker du ikke sosiale medier, kan du bruke en nettavis, YouTube eller et spill.</p>
+<div id="tell"></div><p id="sum" aria-live="polite"></p>
+<p><b>Ta vare på det første som dukker opp.</b> Ta et skjermbilde og lim det inn i OneNote, eller skriv det ned her. Ikke ta med private meldinger eller innlegg fra folk du kjenner.</p>
+<div class="two"><label class="q"><span>Hva var det første du la merke til? Hvem var avsenderen, og hvor så du det?</span><textarea id="t-so-forste"></textarea></label><label class="q"><span>Hva ville avsenderen at du skulle kjøpe, mene eller gjøre?</span><textarea id="t-so-vil"></textarea></label><label class="q"><span>Hva gjorde at du stoppet opp? Tenk på bilde, lyd, ord og person.</span><textarea id="t-so-stopp"></textarea></label><label class="q"><span>Var det lett å se at noen prøvde å påvirke deg, eller var det skjult?</span><textarea id="t-so-skjult"></textarea></label></div>
+<p>Sammenlign med makkeren din: Hvor mange fant dere, og hva overrasket dere?</p>
+<label class="done"><input type="checkbox" id="d-hvorfor">Jeg er ferdig med steg 1</label><div class="pn"></div></div></div></section>
+
+<style>
+.app{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin:20px 0}.app>div{background:var(--c);color:var(--on);border-radius:12px;padding:20px}.big{width:64px;height:64px;fill:currentColor;display:block;margin-bottom:12px}.app h3{margin:0 0 8px;font-size:1.5rem}.app p:last-child{margin:0}
+#quiz>div{padding:16px 0;border-bottom:1px solid var(--line)}#quiz p{margin-bottom:10px}.fb{margin:10px 0 0!important}.fb:empty{display:none}.fb{padding:12px 14px;border-radius:10px;color:#24122e}.fb.r{background:#c8ebc6}.fb.f{background:#ffd9d2}
+</style>
+<section id="appell" style="--s:#9c1f63;--st:#fff" aria-labelledby="h-appell"><div class="sh"><div class="in"><div><p>Steg 2 av 7</p><h2 id="h-appell" tabindex="-1">2. De tre appellformene</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="52" cy="50" r="42" fill="#e0b3f5"/><circle cx="148" cy="50" r="42" fill="#74dbe5"/><circle cx="100" cy="104" r="42" fill="#ffb27a"/><g fill="#2a0a3a" color="#2a0a3a"><use href="#i-etos" x="26" y="22" width="46" height="46"/><use href="#i-logos" x="127" y="24" width="46" height="46"/><use href="#i-patos" x="77" y="86" width="46" height="46"/></g></svg></div></div><div class="band"><div class="in"><p>Vil du påvirke noen, må du snakke til hele mennesket: hodet, hjertet og hendene.</p>
+<div class="app"><div class="etos"><svg class="big" aria-hidden="true"><use href="#i-etos"/></svg><h3>Etos: troverdighet</h3><p>Vi stoler på avsenderen. Du bygger etos når du virker kunnskapsrik, erfaren, ærlig, velvillig og engasjert.</p><p><b>Spør:</b> Hvorfor skal jeg tro på akkurat deg?</p></div>
+<div class="logos"><svg class="big" aria-hidden="true"><use href="#i-logos"/></svg><h3>Logos: fornuft</h3><p>Påstanden virker sann fordi den stemmer med det vi vet om verden. Du bruker fakta, eksempler og argumenter.</p><p><b>Spør:</b> Henger det på greip, og kan det sjekkes?</p></div>
+<div class="patos"><svg class="big" aria-hidden="true"><use href="#i-patos"/></svg><h3>Patos: følelser</h3><p>Du vekker følelser hos publikum, for eksempel sinne, skuffelse, skyldfølelse eller frykt. Da må du kjenne publikum. I en tale er kroppsspråket viktig.</p><p><b>Spør:</b> Hva får dette meg til å føle?</p></div></div>
+<p>Se filmen først: <a href="https://ndla.no/nb/r/norsk-yf/film-en-introduksjon-til-begrepene-logos-etos-og-patos/ae1decff67">En introduksjon til begrepene logos, etos og patos (NDLA)</a>.</p><p>Les også: <a href="https://ndla.no/nb/r/norsk-yf/krav-til-faktaargumentasjon/871bd67074">Krav til faktaargumentasjon (NDLA)</a>. Den hjelper deg med logos.</p>
+<h3>Hvilken appellform er sterkest?</h3><p id="score" aria-live="polite"></p><div id="quiz"></div>
+<h3>Sammen med VIP-makkeren</h3><p>Les eller lytt til <a href="https://skolerom.no/undervisning/ord-er-makt/">«Ord er makt» (Skolerom)</a>, og diskuter innholdet.</p><div class="two"><label class="q"><span>Samskriv et kort sammendrag av det viktigste dere har lært om retorikk.</span><textarea id="t-samskriv"></textarea></label><label class="q"><span>Skriv ned tre ting du fremdeles er usikker på eller vil gå nærmere inn på.</span><textarea id="t-usikker"></textarea></label></div>
+<h3>Tilbake til det du fant</h3><label class="q"><span>Se på det første du la merke til i steg 1. Brukte avsenderen etos, logos eller patos? Hvordan ser du det?</span><textarea id="t-so-appell"></textarea></label>
+<label class="done"><input type="checkbox" id="d-appell">Jeg er ferdig med steg 2</label><div class="pn"></div></div></div></section>
+
+<style>
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px 28px;list-style:none;padding:0;margin:16px 0 8px}.sp li{background:var(--c);color:#24122e;border-radius:12px;padding:16px;margin:0}.sp li:nth-child(1){--c:#ffd447}.sp li:nth-child(2){--c:#9fe3ea}.sp li:nth-child(3){--c:#ffc09a}.sp li:nth-child(4){--c:#e3c4f4}.sp li:nth-child(5){--c:#ffb8cf}.sp b{display:block}
+#stand label.q{border-radius:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;margin:0}#stand span{margin:0}
+</style>
+<section id="kritisk" style="--s:#256029;--st:#fff" aria-labelledby="h-kritisk"><div class="sh"><div class="in"><div><p>Steg 3 av 7</p><h2 id="h-kritisk" tabindex="-1">3. Kritisk tenkning</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M128 100l44 40" stroke="#ffd447" stroke-width="18" stroke-linecap="round"/><circle cx="88" cy="66" r="58" fill="#ffd447"/><circle cx="88" cy="66" r="45" fill="#eef7ee"/><path d="M72 54q1-17 17-17 17 0 17 15c0 12-16 12-16 25" fill="none" stroke="#256029" stroke-width="9" stroke-linecap="round"/><circle cx="90" cy="92" r="6" fill="#256029"/></svg></div></div><div class="band"><div class="in">
+<div class="two"><div><p>Nå vet du hvordan andre kan påvirke deg. Da kan du også stille spørsmål ved det. Kritisk tenkning er en forutsetning for å løse praktiske utfordringer på en fornuftig måte, for all vitenskap og for at et demokratisk samfunn skal fungere.</p><p>Vil du lese mer? Se <a href="https://ndla.no/nb/subject:1:54b1727c-2d91-4512-901c-8434e13339b4/topic:1:5c9abc7f-3b70-42d0-9362-2b4a7fe426a0/resource:48383b36-5e69-418f-9bfd-cecc77c231e6">opplegget om kritisk tenkning (NDLA)</a>.</p></div><div><b>Det handler om å</b><ul><li>bruke fornuft</li><li>vite hvilke spørsmål du skal stille</li><li>bruke kunnskapen din til å møte utfordringer på best mulig måte</li></ul></div></div>
+<h3>Diskuter med VIP-makkeren</h3><div class="two"><label class="q"><span>Er det noe dere lærer på skolen i dag som dere mener det er viktig å stille kritiske spørsmål til?</span><textarea id="t-k-skole"></textarea></label><label class="q"><span>Hva legger dere i begrepet «kritisk tenkning»?</span><textarea id="t-k-begrep"></textarea></label></div>
+<h3>Fem spørsmål til alt du hører og leser</h3><p>Bruk dem i sosiale medier, politiske debatter, klasserommet, reklame og vennegjengen.</p>
+<ul class="sp"><li><b>Er det sant?</b>Stemmer det du hører og leser, faktisk?</li><li><b>Er det logisk?</b>Er argumentene troverdige?</li><li><b>Finnes det en baktanke?</b>Vil avsenderen påvirke meningene dine av en spesiell grunn?</li><li><b>Er det farget?</b>Er informasjonen preget av en politisk, religiøs eller vitenskapelig oppfatning?</li><li><b>Er det viktig?</b>Er informasjonen viktig eller irrelevant?</li></ul>
+<h3>Ta standpunkt: «Ungdom bryter loven fordi …»</h3><p>Dette er påstander, ikke fakta. Velg hva du mener om hver av dem, og tenk over hva du bygger det på.</p><div id="stand"></div>
+<div style="margin-top:18px"><label class="q"><span>Velg én påstand du er enig i, og én du er uenig i. Hva begrunner du det med, og hvordan kunne du sjekket om du har rett?</span><textarea id="t-k-hvorfor"></textarea></label></div>
+<h3>Øvelse: kritisk venn</h3><p>Velg en problemstilling dere begge er opptatt av, for eksempel utbygging av vindkraft, elbiler, mobilforbud i skolen eller noe dere kom på i diskusjonen over.</p><label class="q"><span>1. Individuelt: Skriv ned dine tanker om problemstillingen.</span><textarea id="t-k-tanker"></textarea></label>
+<p>2. Still disse spørsmålene til makkeren din:</p><ul><li>Bør vi …? (For eksempel: Bør Norge satse på vindkraft?)</li><li>Hvorfor, eller hvorfor ikke?</li><li>Hva begrunner du synspunktene dine med?</li><li>Er synspunktene dine faktabasert? Oppgi i så fall konkrete kilder.</li><li>Har kildene du støtter deg til, en egeninteresse i saken eller et bestemt verdisyn? Er de objektive eller subjektive?</li><li>Omgås du noen som har et annet syn enn deg på dette, i det daglige eller i sosiale medier? Hvorfor, eller hvorfor ikke?</li></ul><p>3. Bytt roller, så begge får øvd på å være kritisk venn.</p><label class="q"><span>4. Ettertanke: Hva har dere lært av øvelsen? Hvordan kan dere være kritiske venner for hverandre eller andre?</span><textarea id="t-k-refleksjon"></textarea></label>
+<label class="done"><input type="checkbox" id="d-kritisk">Jeg er ferdig med steg 3</label><div class="pn"></div></div></div></section>
+
+<style>
+.ad{background:#006d7a;color:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:18px 0 8px}.ad svg{display:block;width:100%;height:100%;min-height:240px}.ad div{padding:24px}.ad h3{font-size:1.875rem;line-height:1.1;margin:0 0 12px}.small{font-size:1rem}
+details{border-bottom:1px solid var(--line)}summary{padding:12px 0;min-height:44px;cursor:pointer;font-weight:600}details>div{padding-bottom:14px}
+</style>
+<section id="analyse" style="--s:#a92a1c;--st:#fff" aria-labelledby="h-analyse"><div class="sh"><div class="in"><div><p>Steg 4 av 7</p><h2 id="h-analyse" tabindex="-1">4. Retorisk analyse</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="30" y="6" width="104" height="138" fill="#fff4e0"/><rect x="40" y="16" width="84" height="56" fill="#74dbe5"/><circle cx="104" cy="32" r="9" fill="#ffd447"/><path d="M40 72l26-32 18 20 12-12 28 24z" fill="#1f4fa0"/><rect x="40" y="82" width="70" height="11" fill="#24122e"/><g fill="#ffb27a"><rect x="40" y="102" width="84" height="9"/></g><rect x="40" y="118" width="56" height="9" fill="#e0b3f5"/><path d="M150 112l26 26" stroke="#24122e" stroke-width="12" stroke-linecap="round"/><circle cx="134" cy="94" r="28" fill="#fff" fill-opacity=".55" stroke="#24122e" stroke-width="8"/></svg></div></div><div class="band"><div class="in">
+<p>I en analyse undersøker du hvordan teksten prøver å påvirke, og om det virker. Det holder ikke å finne etos, logos og patos. Du må vise hvor i teksten du ser det, og forklare effekten.</p>
+<h3>Øv på denne annonsen</h3>
+<div class="ad"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Et barn og en voksen står i varmt lys foran et hus om kvelden, ved siden av en bil som lader"><rect width="400" height="300" fill="#17444f"/><circle cx="330" cy="52" r="20" fill="#f6ead0"/><path d="M0 190Q100 130 210 180T400 160V300H0z" fill="#0f343d"/><path d="M40 130L125 70 210 130V240H40z" fill="#8c3b2a"/><path d="M28 134L125 62 222 134 212 144 125 80 38 144z" fill="#e9dcc8"/><rect x="65" y="150" width="45" height="40" fill="#ffd98a"/><rect x="140" y="160" width="40" height="80" fill="#ffd98a"/><rect y="238" width="400" height="62" fill="#29565f"/><path d="M240 232v-22q0-8 12-10l22-4 22-24h46l24 26q14 2 14 14v20z" fill="#e9eff0"/><path d="M286 196l16-16h14v16zM322 180h16l14 16h-30z" fill="#17444f"/><circle cx="270" cy="234" r="14" fill="#101d20"/><circle cx="350" cy="234" r="14" fill="#101d20"/><rect x="216" y="168" width="14" height="28" rx="3" fill="#fff"/><path d="M223 196q0 34 18 18" fill="none" stroke="#fff" stroke-width="3"/><g fill="#1d1420"><circle cx="152" cy="190" r="8"/><path d="M142 242v-32q0-10 10-10t10 10v32z"/><circle cx="174" cy="210" r="6"/><path d="M167 242v-18q0-7 7-7t7 7v18z"/></g></svg>
+<div><h3>Sov trygt. Bilen lader.</h3><p>Du sjekker at ungene sover. Hvem sjekker laderen?</p><p>Voltuna Hjem har innebygd jordfeilvern og monteres av autorisert elektriker. Markedets tryggeste lader.</p><p><b>Voltuna. Laget av fagfolk, for familien.</b></p></div></div>
+<p class="small">Voltuna er et oppdiktet merke, laget for denne oppgaven.</p>
+<p>Svar selv først, og åpne så forslaget.</p><div id="guide"></div>
+<h3>Analyser din egen tekst</h3><p>Velg en reklame, holdningskampanje, politisk appell eller tale. Du finner reklamer her: <a href="https://f21.tv/reklame-2025/">Reklamefilmer 2025 (f21.tv)</a>. Velger du en reklame, kan du få hjelp av <a href="https://ndla.no/nb/r/norsk-sf-vg1/tolkning-av-reklameuttrykk/84516af7fb">Tolkning av reklameuttrykk (NDLA)</a>. Velger du en kampanje, kan du starte med <a href="https://ndla.no/nb/r/mediesamfunnet-2/holdningskampanjer/15a675bbe2">Holdningskampanjer (NDLA)</a>. Vil du analysere politiske innlegg, kan du se <a href="https://tv.nrk.no/serie/valg-2025/sesong/2025/episode/NNFA80000425">Partilederdebatt 2025 (NRK TV)</a>. Vil du analysere en tale, kan du bruke <a href="https://www.elevkanalen.no/samling/barnastale/produkt/1944/del/15683/artikkel/119047?t=se">Retoriske taler (Elevkanalen)</a>. Du kan også bruke <a href="https://tenk.faktisk.no/undervisningsopplegg/debatt-pa-sosiale-medier-baris-vs-marstein">Tenk sitt opplegg om debatt på sosiale medier</a>.</p>
+<div id="mal"></div>
+<h3>Skriv det sammen</h3><p>Bruk denne oppskriften i hvert avsnitt: <b>påstand</b> (hva gjør avsenderen?), <b>bevis</b> (hvor ser du det?), <b>effekt</b> (hvordan påvirker det målgruppa?).</p>
+<p>Eksempel: «Annonsen bruker patos for å vekke bekymring. Det ser vi i spørsmålet ‘Hvem sjekker laderen?’, som kommer rett etter at barna er nevnt. Foreldre kan da føle at en vanlig lader er en risiko, selv om annonsen ikke viser at det er sant.»</p>
+<label class="q"><span>Ditt analyseavsnitt</span><textarea id="t-avsnitt" style="min-height:140px"></textarea></label>
+<label class="done"><input type="checkbox" id="d-analyse">Jeg er ferdig med steg 4</label><div class="pn"></div></div></div></section>
+
+<style>
+.rad{margin:20px 0;padding:0;list-style:none;counter-reset:n}.rad li{counter-increment:n;display:grid;grid-template-columns:3.2rem minmax(0,1fr);column-gap:12px;padding:16px 0;border-top:1px solid var(--line);margin:0}.rad li::before{content:counter(n);width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:700;background:var(--c,var(--s));color:var(--k,var(--st))}.rad .etos,.rad .patos,.rad .logos{--k:var(--on)}.rad h3{margin:0 0 6px;color:var(--c,var(--ink))}.rad p{margin:0 0 4px}
+@media(min-width:700px){.rad .two{column-gap:28px}}
+</style>
+<section id="mester" style="--s:#ffd447;--st:#24122e" aria-labelledby="h-mester"><div class="sh"><div class="in"><div><p>Steg 5 av 7</p><h2 id="h-mester" tabindex="-1">5. Bli en mesterovertaler</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M30 58h34v38H30q-14-4-14-19t14-19z" fill="#24122e"/><path d="M64 58l66-38v114L64 96z" fill="#9c1f63"/><path d="M36 96h22l8 42H46z" fill="#24122e"/><ellipse cx="130" cy="77" rx="13" ry="57" fill="#d9568f"/><g stroke="#1f4fa0" stroke-width="9" stroke-linecap="round"><path d="M158 46l26-16M162 77h32M158 108l26 16"/></g></svg></div></div><div class="band"><div class="in"><p>Du har sett hvordan andre overtaler. Her er sju råd du kan bruke selv, i teksten du skal lage i neste steg og når du snakker med kunder og kollegaer.</p>
+<ol class="rad"><li class="etos"><div><h3>Bygg tillit (etos)</h3><div class="two"><p>Vær troverdig: Del erfaring eller kunnskap som gjør deg til en pålitelig kilde.</p><p>Vær autentisk: Vær ærlig og oppriktig. Folk lar seg lettere overtale av noen de stoler på.</p></div></div></li><li class="patos"><div><h3>Appeller til følelser (patos)</h3><div class="two"><p>Bruk historier: Fortell noe personlig eller et virkelig eksempel som berører lytteren.</p><p>Vis empati: Forstå og anerkjenn følelsene og bekymringene til lytteren.</p></div></div></li><li class="logos"><div><h3>Presenter fakta og logikk (logos)</h3><div class="two"><p>Bruk sterke argumenter: Støtt påstandene med solide data, forskning eller eksempler.</p><p>Vær klar og konsis: Gjør det enkelt å følge argumentasjonen.</p></div></div></li><li><div><h3>Tilpass kommunikasjonen</h3><div class="two"><p>Kjenn publikum: Hvilke interesser, verdier og bekymringer har de?</p><p>Bruk passende språk: Velg ord og uttrykk som treffer lytteren.</p></div></div></li><li><div><h3>Skap en følelse av behov</h3><div class="two"><p>Vis konsekvenser: Vis hva som kan skje hvis de ikke handler.</p><p>Tilby løsninger: Presenter en klar og attraktiv løsning på behovet eller problemet.</p></div></div></li><li><div><h3>Involver lytteren</h3><div class="two"><p>Still spørsmål som får lytteren til å tenke og reflektere.</p><p>Oppfordre til diskusjon: Gi rom for dialog, så lytteren føler seg hørt.</p></div></div></li><li><div><h3>Vær tålmodig og åpen</h3><div class="two"><p>Aksepter motargumenter: Vær forberedt på motstand, og møt den med respekt.</p><p>Gi tid til ettertanke: Folk trenger av og til tid før de bestemmer seg.</p></div></div></li></ol>
+<p><b>Husk:</b> Å overtale er ikke å lure. Vis ekte konsekvenser uten å overdrive, og bruk bare påstander som tåler de fem kritiske spørsmålene fra steg 3.</p>
+<h3>Prøv på makkeren din</h3><p>Bruk ett minutt på å overtale makkeren din til å bruke verneutstyr, kontrollere en føler, bytte filter i et ventilasjonsanlegg eller noe annet fra yrket deres. Makkeren lytter etter hvilke råd du bruker. Bytt så roller.</p><div class="two"><label class="q"><span>Hvilke to eller tre råd vil du bruke i din egen tekst, og hvordan?</span><textarea id="t-v-rad"></textarea></label><label class="q"><span>Hva er det sterkeste motargumentet du kan møte, og hva svarer du?</span><textarea id="t-v-motstand"></textarea></label></div>
+<label class="done"><input type="checkbox" id="d-mester">Jeg er ferdig med steg 5</label><div class="pn"></div></div></div></section>
+
+<style>
+#sents{display:flex;flex-direction:column;gap:8px;margin:12px 0}#sents button{text-align:left;border-color:var(--line)}#sents button[data-m]{background:var(--c);color:var(--on);border-color:var(--c)}
+#bal div{display:grid;grid-template-columns:6.5em 1fr 2em;gap:10px;align-items:center;margin:6px 0}#bal i{display:block;height:16px;background:var(--c);border-radius:4px;min-width:2px}
+</style>
+<section id="praksis" style="--s:#3d3796;--st:#fff" aria-labelledby="h-praksis"><div class="sh"><div class="in"><div><p>Steg 6 av 7</p><h2 id="h-praksis" tabindex="-1">6. Retorikk i praksis</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M34 8h84l26 26v110H34z" fill="#fffaf0"/><path d="M118 8v26h26z" fill="#c9c3ee"/><g><rect x="48" y="46" width="78" height="13" fill="#e0b3f5"/><rect x="48" y="68" width="60" height="13" fill="#74dbe5"/><rect x="48" y="90" width="72" height="13" fill="#ffb27a"/></g><path d="M104 128l5-21 58-66 17 15-59 66z" fill="#ffd447"/><path d="M104 128l5-21 16 15z" fill="#24122e"/><path d="M159 50l8-9 17 15-8 9z" fill="#ff8fa3"/></svg></div></div><div class="band"><div class="in">
+<p>Nå skal du lage en retorisk tekst der du bevisst bruker etos, patos og logos. Temaet bør være knyttet til yrket ditt: elenergi og ekom, automasjon eller kulde-, varmepumpe- og ventilasjonsteknikk.</p>
+<h3>Krav</h3><ul><li>Teksten må inneholde alle tre appellformene.</li><li>Du skal markere hvor du har brukt etos, patos og logos.</li><li>Teksten kan leveres skriftlig og/eller fremføres muntlig.</li></ul>
+<h3>Planlegg</h3><div class="two"><label class="q"><span>Sjanger</span><select id="t-sjanger"><option value="">Velg sjanger</option><option>Reklametekst eller plakat</option><option>Tale</option><option>Leserinnlegg</option><option>Kampanjeforslag</option></select></label><p id="tips" aria-live="polite"></p>
+<label class="q"><span>Hvem er målgruppa? (medelever, lærlinger, fagfolk, kunder …)</span><textarea id="t-malgruppe"></textarea></label><label class="q"><span>Hva skal målgruppa tenke, føle eller gjøre etterpå?</span><textarea id="t-formal"></textarea></label>
+<label class="q"><span>Etos: Hvorfor skal de stole på deg?</span><textarea id="t-etos"></textarea></label><label class="q"><span>Logos: Hvilke fakta eller eksempler har du? Hvor har du dem fra?</span><textarea id="t-logos"></textarea></label><label class="q"><span>Patos: Hvilken følelse vil du vekke, og hvordan?</span><textarea id="t-patos"></textarea></label><label class="q"><span>Kreativ vri (valgfritt): slagord, lydreklame, kort video, spenstig åpning</span><textarea id="t-vri"></textarea></label></div>
+<h3>Skriv og marker</h3><label class="q"><span>Skriv teksten din her</span><textarea id="t-tekst" style="min-height:220px"></textarea></label>
+<p>Trykk på en setning for å bytte mellom etos, logos, patos og ingen markering.</p><div id="sents"></div><div id="bal" aria-live="polite"></div>
+<h3>Deling og refleksjon</h3><p>Presenter teksten muntlig, heng opp plakaten eller les opp et utdrag. Diskuter i klassen:</p><div class="two"><label class="q"><span>Hvilke virkemidler fungerte best?</span><textarea id="t-best"></textarea></label><label class="q"><span>Hvor var etos, patos og logos tydelig?</span><textarea id="t-tydelig"></textarea></label><label class="q"><span>Hvordan kan retorikk brukes i ditt fremtidige yrke?</span><textarea id="t-yrke"></textarea></label></div>
+<label class="done"><input type="checkbox" id="d-praksis">Jeg er ferdig med steg 6</label><div class="pn"></div></div></div></section>
+
+<style>
+.m0{background:#ffdf7a}.m1{background:#ffc09a}.m2{background:#c4e6b8}td{color:#24122e}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line);font-size:1rem}.crit label{display:flex;gap:12px;padding:6px 0}
+.trapp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:16px 0 24px}.trapp button{text-align:left;display:block;padding:14px;color:#24122e!important;border-color:transparent}.trapp button:nth-child(1){background:#ffdf7a}.trapp button:nth-child(2){background:#ffc09a}.trapp button:nth-child(3){background:#c4e6b8}.trapp button[aria-pressed=true]{border:5px solid var(--ink)}.trapp button[aria-pressed=true] b::after{content:" ✓ valgt"}.trapp button:nth-child(1){min-height:130px}.trapp button:nth-child(2){min-height:180px}.trapp button:nth-child(3){min-height:230px}.trapp b{display:block;font-size:1.125rem}
+@media(max-width:600px){.trapp{grid-template-columns:1fr}.trapp button{min-height:0!important}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td,.stack th{display:block;border:0;padding:4px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+</style>
+<section id="vurdering" style="--s:#ffb8cf;--st:#24122e" aria-labelledby="h-vurdering"><div class="sh"><div class="in"><div><p>Steg 7 av 7</p><h2 id="h-vurdering" tabindex="-1">7. Vurder deg selv</h2></div><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="10" y="104" width="54" height="40" fill="#1f4fa0"/><rect x="64" y="76" width="54" height="68" fill="#3d3796"/><rect x="118" y="46" width="54" height="98" fill="#9c1f63"/><path d="M146 46V4" stroke="#24122e" stroke-width="5"/><path d="M148 5l38 12-38 13z" fill="#256029"/><g fill="#24122e"><circle cx="88" cy="28" r="9"/><path d="M80 41h16l12 10-3 5-9-5v11l6 14h-8l-6-11-6 11h-8l6-16z"/></g></svg></div></div><div class="band"><div class="in"><p>Kryss av for det du har fått til. Det som står igjen, er det du bør jobbe videre med før du leverer.</p><div class="two crit" id="crit"></div>
+<h3>Kjennetegn på måloppnåelse</h3><table class="stack"><thead><tr><th>Kriterium</th><th>Lav</th><th>Middels</th><th>Høy</th></tr></thead><tbody id="matrise"></tbody></table>
+<h3>Hvor er du i læringstrappa?</h3><div class="trapp" id="trapp"><button data-v="Lav"><b>Lav</b>Huske og forstå: finne, beskrive og forklare med egne ord</button><button data-v="Middels"><b>Middels</b>Bruke og analysere: velge, prøve ut, sammenligne og stille spørsmål ved</button><button data-v="Høy"><b>Høy</b>Vurdere og skape: teste, argumentere, kritisere, planlegge, produsere og videreutvikle</button></div>
+<div class="two" id="egen"></div>
+<label class="done"><input type="checkbox" id="d-vurdering">Jeg er ferdig med steg 7</label>
+<h3>Lever arbeidet ditt</h3><p>Svarene lagres bare i nettleseren på denne enheten, og læreren ser dem ikke. Kopier alt og lim det inn på din egen side i OneNote.</p>
+<div class="row"><button class="main" id="copy">Kopier alle svarene mine</button><button id="reset">Slett alt og start på nytt</button></div><p id="stat" role="status" style="margin-top:12px"></p><textarea id="ut" aria-label="Alle svarene dine" readonly hidden style="min-height:200px"></textarea>
+<div class="pn"></div></div></div></section>
+
+</main>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const KEY='retorikk-sti-1',N={etos:'Etos',logos:'Logos',patos:'Patos'};
+let S={f:{},c:{},q:{},m:{},trapp:''};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const M={etos:'«Jeg er montør og har hatt ansvar for lærlinger i mange år.»',logos:'«Strøm gjennom kroppen kan forstyrre hjerterytmen. Derfor kobler vi fra, sikrer mot innkobling og måler at anlegget er spenningsløst.»',patos:'«Det sitter noen hjemme og venter på deg i kveld.»'};
+const on=new Set(['etos','logos']);
+const hero=()=>{for(const a in M){$('#w-'+a).classList.toggle('on',on.has(a));$(`#sw [data-a=${a}]`).setAttribute('aria-pressed',on.has(a))}
+$('#glow').style.opacity=[0,.2,.5,1][on.size];$('#bulb').setAttribute('fill',['#765086','#a98a93','#dcbf8e','#ffe391'][on.size]);
+$('#msg').innerHTML=Object.keys(M).filter(a=>on.has(a)).map(a=>`<span class="${a}">${M[a]}</span>`).join('')||'Ingen appellformer er koblet til. Lærlingen har ingen grunn til å høre på deg.'};
+$$('#sw button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;on.has(a)?on.delete(a):on.add(a);hero()});hero();
+
+const Q=[['«Som autorisert installatør med fagbrev og tjue års erfaring anbefaler jeg denne løsningen.»','etos','Avsenderen viser til egen utdanning og erfaring.'],
+['«Tenk deg telefonen hjem til familien din hvis det går galt.»','patos','Setningen skal vekke frykt og omsorg.'],
+['«Viser temperaturføleren feil, regulerer anlegget også feil. Derfor må vi kontrollere føleren jevnlig.»','logos','Her får du en årsak, en følge og en konklusjon som henger sammen.'],
+['«Jeg gjorde selv denne feilen som lærling, og jeg sier det ærlig så dere slipper.»','etos','Ærlighet og egen erfaring bygger tillit. Historien kan også vekke følelser, så patos er med i bakgrunnen.'],
+['«Et tett filter slipper gjennom mindre luft, og da blir inneklimaet dårligere. Derfor bør vi bytte filter i tide.»','logos','Argumentet bygger på årsak og virkning.'],
+['«Er det ikke flaut at vi lar de yngste rydde opp etter oss?»','patos','Spørsmålet spiller på skam og skyldfølelse.']];
+const quiz=()=>{$('#quiz').innerHTML=Q.map((q,i)=>{const s=S.q[i];return `<div><p>${q[0]}</p><div class="row" role="group" aria-label="Velg appellform for påstand ${i+1}">${Object.keys(N).map(a=>`<button class="${a}" data-i="${i}" data-a="${a}" aria-pressed="${s===a}">${ic(a)}${N[a]}</button>`).join('')}</div><p class="fb ${s===q[1]?'r':'f'}">${s?(s===q[1]?ic('ok')+'<b>Riktig.</b> '+q[2]:ic('nei')+'<b>Ikke helt.</b> Tenk på hva setningen mest bygger på: tillit til avsenderen, fornuft eller følelser? Prøv igjen.'):''}</p></div>`}).join('');
+$('#score').textContent=`${Q.filter((q,i)=>S.q[i]===q[1]).length} av ${Q.length} riktige. Ofte virker flere appellformer samtidig, så velg den som er tydeligst.`};
+$('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {i,a}=b.dataset;S.q[i]=a;save();quiz();const n=$(`#quiz [data-i="${i}"][data-a=${a}]`);n.focus();$('#live').textContent=n.closest('#quiz>div').querySelector('.fb').textContent};quiz();
+
+const G=[['Situasjon: Hvem sier hva til hvem, og hvorfor?','En produsent snakker til småbarnsforeldre med elbil. Formålet er å selge en lader.'],
+['Etos: Hvordan prøver avsenderen å virke troverdig?','«Laget av fagfolk» og «autorisert elektriker» låner troverdighet fra faget. «For familien» viser velvilje.'],
+['Logos: Hvilke påstander kan etterprøves, og hvilke kan ikke?','Innebygd jordfeilvern kan du sjekke i databladet. «Markedets tryggeste lader» har verken kilde eller sammenligning.'],
+['Patos: Hvilke følelser vekkes, og hvordan?','Overskriften lover trygghet. Spørsmålet om hvem som sjekker laderen, skaper uro. Varmt lys fra huset, mørk kveld og et barn forsterker begge deler.'],
+['Vurdering: Virker det?','Patos er sterkest og treffer målgruppa. Logos er svakere, fordi den viktigste påstanden ikke er begrunnet. En kritisk leser vil etterlyse dokumentasjon.']];
+$('#guide').innerHTML=G.map((g,i)=>`<label class="q" style="margin-top:18px"><span>${g[0]}</span><textarea id="t-g${i}"></textarea></label><details><summary>Se forslag til svar</summary><div>${g[1]}</div></details>`).join('');
+
+const T=[['Oversikt: den retoriske situasjonen',['Hvilken sjanger er dette?','Hvor finner vi vanligvis denne typen tekst?','Hva er formålet med teksten?','Hva er produktet som skal selges, eller holdningen det fokuseres på?','Hvem er målgruppa?','Finn informasjon om avsenderen på internett. Hva produserer bedriften, eller hva gjør organisasjonen?']],
+['Nærlesing: bilde og overskrift',['Hva er blikkfanget?','Hva er plassert i forgrunnen, og hva viser bakgrunnen?','Hva er overskriften, og hvilken informasjon gir den?','Hvilken tone skapes gjennom ord og skrifttyper?']],
+['Nærlesing: brødtekst, logo og farger',['Hvor er brødteksten plassert, og hvilken målform er brukt?','Gir brødteksten fakta eller løfter?','Hvor ofte vises logoen, og hva er slagordet?','Hvilket inntrykk av avsenderen gir slagordet?','Hvilke farger er det mest av? Er de kjølige eller varme, og hvorfor er de valgt?']],
+['Etos: avsenderens troverdighet',['Hvordan prøver avsenderen å framstå?','Hvordan bidrar tekst, bilder og grafiske virkemidler til dette?']],
+['Logos: direkte argumentasjon',['Finner du etterprøvbare fakta?','Finner du påstander som ikke kan etterprøves?','Hva kan få oss til å godta påstandene likevel?']],
+['Patos: appell til følelsene',['Hvilke følelser forsøker avsenderen å vekke?','Hvordan bidrar tekst, bilder og grafiske virkemidler til det?']]];
+$('#mal').innerHTML=T.map((t,i)=>`<details ${i?'':'open'}><summary>${t[0]}</summary><div class="two">${t[1].map((q,j)=>`<label class="q"><span>${q}</span><textarea id="t-m${i}${j}"></textarea></label>`).join('')}</div></details>`).join('');
+
+const W=['Reklame og annonser','Influensere som anbefaler noe','Meninger eller politikk','Oppfordringer til å like, dele eller følge','Annet'];
+$('#tell').innerHTML=W.map((w,i)=>`<div><label class="q"><span>${w}</span><input type="number" inputmode="numeric" min="0" id="t-so${i}"></label><button data-i="${i}" data-d="-1" aria-label="Trekk fra én: ${w}">−</button><button class="main" data-i="${i}" data-d="1" aria-label="Legg til én: ${w}">+</button></div>`).join('');
+const sum=()=>{const n=W.reduce((a,w,i)=>a+Math.max(0,+$('#t-so'+i).value||0),0);$('#sum').textContent=n?`Du har talt ${n} forsøk på å overtale deg.`:'Trykk på + hver gang du ser et forsøk.'};
+$('#tell').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=$('#t-so'+b.dataset.i);t.value=Math.max(0,(+t.value||0)+ +b.dataset.d)||'';t.dispatchEvent(new Event('input'))};
+$('#tell').addEventListener('input',sum);$('#tell').addEventListener('click',sum);
+
+const U=['de har pengebehov og opplever kjøpepress fra jevnaldrende','de har for svake og godtroende foreldre som ikke setter grenser','de er late og drømmer om lettjente penger','de har behov for spenning','de får respekt og blir beundret av kamerater og andre venner','de har hatt en oppvekst preget av vold og kriminalitet','det er for liten risiko for å bli tatt og straffet','straffene er for milde','det er for lite politi ute i gatene','de har liten evne til å se konsekvensene av egne handlinger'];
+$('#stand').innerHTML=U.map((u,i)=>`<label class="q"><span>… ${u}</span><select id="t-s${i}"><option value="">Velg</option><option>Enig</option><option>Litt enig</option><option>Uenig</option><option>Vet ikke</option></select></label>`).join('');
+
+const TIPS={'Reklametekst eller plakat':'Kort tekst, ett tydelig blikkfang og et slagord. Eksempel: en smarthjemløsning, en elbillader eller et verktøy.','Tale':'Åpne med noe som fanger, gjenta hovedpoenget og avslutt med en oppfordring. Eksempel: hvorfor medelever må ta sikkerhet på alvor.','Leserinnlegg':'Si hva du mener tidlig, begrunn det og svar på et motargument. Eksempel: hvorfor samfunnet trenger fagarbeidere.','Kampanjeforslag':'Ett budskap, én målgruppe og en plan for hvor kampanjen skal vises. Eksempel: «Bruk verneutstyr» eller «Strøm er farlig – bruk fagfolk».'};
+const tips=()=>$('#tips').textContent=TIPS[$('#t-sjanger').value]||'Velg en sjanger, så får du tips her.';
+
+const O=['etos','logos','patos'];
+const split=()=>($('#t-tekst').value.match(/[^.!?\n]+[.!?]*["»”]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+const marks=()=>{const s=split();$('#sents').innerHTML=s.map((x,i)=>{const m=S.m[x];return `<button data-i="${i}" ${m?`class="${m}" data-m`:''}>${m?`${ic(m)}<b>${N[m]}:</b> `:''}${esc(x)}</button>`}).join('')||'<p>Setningene dine dukker opp her når du skriver.</p>';
+const n=O.map(a=>s.filter(x=>S.m[x]===a).length),mx=Math.max(1,...n),miss=O.filter((a,i)=>!n[i]);
+$('#bal').innerHTML=s.length?O.map((a,i)=>`<div class="${a}"><span>${ic(a)}${N[a]}</span><i style="width:${n[i]/mx*100}%"></i><span>${n[i]}</span></div>`).join('')+`<p>${miss.length?'Du har ikke markert '+miss.map(a=>a).join(' eller ')+' ennå.':'Alle tre appellformene er med. Støtter de hverandre?'}</p>`:''};
+$('#sents').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i,x=split()[i],k=O.indexOf(S.m[x])+1;if(k<3)S.m[x]=O[k];else delete S.m[x];save();marks();$(`#sents [data-i="${i}"]`).focus()};
+
+const C=[['Bruk av retoriske appellformer',['Jeg viser tydelig at jeg kan bruke etos, patos og logos.','Jeg markerer hvor i teksten appellformene er brukt.','Jeg balanserer appellformene slik at de støtter hverandre.']],
+['Tilpasning til sjanger og formål',['Jeg har tilpasset språk, oppbygning og virkemidler til sjangeren.','Jeg har et klart formål, og teksten er styrt av det.','Teksten eller fremføringen passer til målgruppa.']],
+['Argumentasjon og overbevisning',['Teksten har en rød tråd, og argumentene henger logisk sammen.','Jeg bruker eksempler, fakta eller erfaringer som styrker budskapet.','Jeg overbeviser gjennom både innhold og form.']],
+['Kreativitet og gjennomføring',['Jeg har lagt inn en kreativ vri.','Ideen er gjennomført på en helhetlig og engasjerende måte.','Hvis muntlig: Jeg bruker stemme, kroppsspråk og innlevelse.']],
+['Tekniske krav',['Teksten inneholder alle tre appellformene.','Markeringen av etos, patos og logos er tydelig.','Jeg leverer i avtalt format.']]];
+$('#crit').innerHTML=C.map((c,i)=>`<div><h3>${c[0]}</h3>${c[1].map((x,j)=>`<label><input type="checkbox" id="k-${i}${j}"><span>${x}</span></label>`).join('')}</div>`).join('');
+const R=[['Bruk av appellformer','Viser liten eller usikker bruk av appellformene. Bruken er lite bevisst eller ubalansert.','Bruker alle tre appellformer, men noen er svakere enn andre. Viser delvis bevissthet om hvordan de virker.','Bruker etos, patos og logos på en tydelig og balansert måte. Viser høy grad av bevissthet om hvordan de styrker budskapet.'],
+['Sjanger og formål','Teksten har uklar sjanger og/eller formål. Språk og oppbygning passer ikke helt til oppgaven.','Teksten er tilpasset valgt sjanger og formål, men kunne vært strammere eller mer målrettet.','Teksten er godt tilpasset sjanger og formål. Språk, oppbygning og virkemidler treffer målgruppa effektivt.'],
+['Argumentasjon','Argumentene er få, svake eller lite overbevisende. Rød tråd mangler.','Argumentene er relevante og delvis overbevisende, men kunne vært utdypet eller bedre strukturert.','Argumentene er tydelige, godt underbygget og overbevisende. Teksten har en klar rød tråd som styrker budskapet.'],
+['Kreativitet','Teksten viser lite kreativitet eller engasjement. Gjennomføringen virker enkel eller uferdig.','Teksten har enkelte kreative elementer og er forholdsvis engasjerende.','Teksten er kreativ, engasjerende og helhetlig gjennomført. Virkemidler brukes på en gjennomtenkt måte.'],
+['Tekniske krav','Ikke alle krav er oppfylt (mangler f.eks. en appellform, markering eller riktig format).','De fleste kravene er oppfylt, men noe mangler eller er uklart.','Alle krav er oppfylt på en tydelig og ryddig måte.']];
+$('#matrise').innerHTML=R.map(r=>`<tr><th scope="row">${r[0]}</th>${['Lav','Middels','Høy'].map((l,i)=>`<td data-l="${l}" class="m${i}">${r[i+1]}</td>`).join('')}</tr>`).join('');
+const E=['Hva er de tre retoriske appellformene? Beskriv hver av dem med egne ord.','Hvilke elementer mener du er viktige for å bygge opp en overbevisende retorisk tekst?','Hvordan vil du vurdere din egen fremføring eller tekst? Hvilke styrker og svakheter hadde den?','Hvordan brukte du de retoriske appellformene?','Hvilke fremovermeldinger fikk du av medelever?','Hva har du lært om retorikk så langt? Hvordan har det påvirket måten du tenker på?','Hvilke strategier eller metoder har du brukt for å bli bedre?','Hva kunne du ha gjort annerledes?','Hva er det viktigste du tar med deg videre fra dette emnet?'];
+$('#egen').innerHTML=E.map((q,i)=>`<label class="q"><span>${q}</span><textarea id="t-e${i}"></textarea></label>`).join('');
+
+const trapp=()=>$$('#trapp button').forEach(b=>b.setAttribute('aria-pressed',S.trapp===b.dataset.v));
+$$('#trapp button').forEach(b=>b.onclick=()=>{S.trapp=b.dataset.v;save();trapp()});trapp();
+const prog=()=>$$('nav a').forEach((a,i)=>{const k=!!S.c['d-'+a.hash.slice(1)];a.querySelector('i').textContent=k?'✓':i+1;a.lastElementChild.innerHTML=a.lastElementChild.firstChild.textContent+(k?'<span class="sr"> (ferdig)</span>':'')});
+const F=$$('[id^="t-"]'),B=$$('input[type=checkbox]');
+F.forEach(t=>{t.value=S.f[t.id]||'';t.addEventListener('input',()=>{S.f[t.id]=t.value;save();if(t.id==='t-tekst')marks();if(t.id==='t-sjanger')tips()})});
+B.forEach(b=>{b.checked=!!S.c[b.id];b.onchange=()=>{S.c[b.id]=b.checked;save();prog()}});
+prog();tips();marks();sum();
+
+$('#copy').onclick=async()=>{let o='RETORIKK: MINE SVAR\n';
+for(const s of $$('section')){const a=F.filter(t=>s.contains(t)&&t.value.trim());let p=a.map(t=>`\n${t.closest('label').querySelector('span').textContent}\n${t.value.trim()}\n`).join('');
+if(s.id==='praksis'){const k=split().filter(x=>S.m[x]);if(k.length)p+='\nMarkering av appellformer\n'+k.map(x=>`[${N[S.m[x]]}] ${x}`).join('\n')+'\n'}
+if(s.id==='vurdering'){const k=B.filter(b=>b.id.startsWith('k-')&&b.checked);if(k.length)p+='\nKriterier jeg mener jeg har oppfylt\n'+k.map(b=>'- '+b.nextElementSibling.textContent).join('\n')+'\n';if(S.trapp)p+='\nMin plass i læringstrappa: '+S.trapp+'\n'}
+if(p)o+='\n== '+s.querySelector('h2').textContent+' ==\n'+p}
+try{await navigator.clipboard.writeText(o);$('#stat').textContent='Kopiert. Lim inn i OneNote.'}catch(e){const u=$('#ut');u.hidden=false;u.value=o;u.focus();u.select();$('#stat').textContent='Nettleseren stoppet kopieringen. Teksten er merket under, så kopier den selv.'}};
+let sure=false;$('#reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Trykk en gang til for å slette alt';setTimeout(()=>{sure=false;e.target.textContent='Slett alt og start på nytt'},5000);return}
+S={f:{},c:{},q:{},m:{},trapp:''};save();F.forEach(t=>t.value='');B.forEach(b=>b.checked=false);quiz();trapp();prog();tips();marks();sum();$('#stat').textContent='Alt er slettet.'};
+
+// overskrifter med ikon og opplesing
+const H=[[/makker|venn|Deling/,'folk'],[/Skriv|Planlegg|Lever/,'skriv'],[/Krav|Kjennetegn/,'ok'],[/standpunkt/,'nei'],[/Hvem prøver|Øv på|Analyser|Fem|Tilbake|Hvilken|Hvor er/,'se']];
+$$('section .in>h3').forEach(h=>{const d=document.createElement('div');d.className='hh';h.before(d);const k=(H.find(x=>x[0].test(h.textContent))||[0,'se'])[1];d.innerHTML=`<span class="b">${ic(k==='nei'?'folk':k)}</span>`;d.append(h)});
+const syn=window.speechSynthesis;let nu=null;
+const stopp=()=>{if(syn)syn.cancel();if(nu){nu.innerHTML=ic('lytt')+'Lytt';nu=null}};
+const tekst=els=>{const o=[];let sist=null;for(const e of els){const w=document.createTreeWalker(e,4);while(w.nextNode()){const t=w.currentNode,p=t.parentElement;if(!t.data.trim()||p.closest('style,script,select,button,textarea,svg,.pn,.done,[hidden],.ly')||(p.closest('details:not([open])')&&!p.closest('summary')))continue;const b=p.closest('p,li,h2,h3,label,td,th,summary,div');if(b===sist)o[o.length-1]+=t.data;else o.push(t.data);sist=b}}return o.flatMap(x=>x.replace(/\s+/g,' ').match(/[^.!?:]+[.!?:]*/g)||[]).map(x=>x.trim()).filter(x=>/[\wæøå]/i.test(x))};
+const lytt=(h,hent)=>{const b=document.createElement('button');b.className='ly';b.innerHTML=ic('lytt')+'Lytt';b.setAttribute('aria-label','Lytt til: '+h.textContent);b.onclick=()=>{const var_=nu===b;stopp();if(var_)return;const v=syn.getVoices().find(x=>/^(nb|no)/i.test(x.lang));if(syn.getVoices().length&&!v){$('#live').textContent='';const m=b.parentNode.querySelector('.uv')||b.parentNode.appendChild(Object.assign(document.createElement('span'),{className:'uv'}));m.textContent='Enheten mangler norsk stemme. Prøv opplesing i Edge.';m.setAttribute('role','status');return}
+nu=b;b.innerHTML=ic('lytt')+'Stopp';const d=hent();d.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='nb-NO';if(v)u.voice=v;u.rate=.92;if(i===d.length-1)u.onend=()=>{if(nu===b)stopp()};syn.speak(u)})};return b};
+const til=(e,o=[])=>{for(let n=e;n&&!n.matches('.hh,.done');n=n.nextElementSibling)o.push(n);return o};
+if(syn&&window.SpeechSynthesisUtterance){syn.getVoices();$$('section .hh').forEach(d=>{const h=d.querySelector('h3');d.append(lytt(h,()=>tekst([h,...til(d.nextElementSibling)])))});
+$$('section').forEach(s=>{const h=s.querySelector('h2');h.after(lytt(h,()=>tekst([h,...til(s.querySelector('.band>.in').firstElementChild)])))})}
+
+// visningsvalg
+let V={str:'100',font:'',bg:'',luft:false,linjal:false,alle:false};try{V={...V,...JSON.parse(localStorage.getItem('retorikk-vis-1')||'{}')}}catch(e){}
+const D=document.documentElement,secs=$$('section'),nav=$('nav');let cur=secs.some(s=>'#'+s.id===location.hash)?location.hash.slice(1):'hvorfor';
+const show=()=>{secs.forEach(s=>s.hidden=!V.alle&&s.id!==cur);$$('nav a').forEach(a=>{if(a.hash==='#'+cur){a.setAttribute('aria-current','step');nav.scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')})};
+const vis=()=>{D.style.fontSize=V.str+'%';D.style.setProperty('--ff',V.font||'Lexend');V.bg?D.dataset.bg=V.bg:delete D.dataset.bg;D.dataset.luft=V.luft?1:0;$('#linjal').hidden=!V.linjal;for(const k of['str','font','bg'])$('#v-'+k).value=V[k];for(const k of['luft','linjal','alle'])$('#v-'+k).setAttribute('aria-pressed',V[k]);try{localStorage.setItem('retorikk-vis-1',JSON.stringify(V))}catch(e){}show()};
+for(const k of['str','font','bg'])$('#v-'+k).onchange=e=>{V[k]=e.target.value;vis()};for(const k of['luft','linjal','alle'])$('#v-'+k).onclick=()=>{V[k]=!V[k];vis()};
+const lin=y=>$('#linjal').style.top=`calc(${y}px - 2.1rem)`;addEventListener('pointermove',e=>lin(e.clientY));addEventListener('focusin',e=>{const r=e.target.getBoundingClientRect();lin(r.top+Math.min(r.height/2,30))});
+const go=id=>{stopp();cur=id;show();const s=$('#'+id);setTimeout(()=>{s.querySelector('h2').focus({preventScroll:true});scrollTo(0,s.getBoundingClientRect().top+scrollY-nav.offsetHeight)},0)};
+secs.forEach((s,i)=>{const n=x=>x.querySelector('h2').textContent.replace(/^\d\. /,'');s.querySelector('.pn').innerHTML=(i?`<a href="#${secs[i-1].id}">← Forrige steg</a>`:'')+(i<6?`<a class="nx" href="#${secs[i+1].id}">Neste: ${n(secs[i+1])} →</a>`:'')});
+document.addEventListener('click',e=>{const a=e.target.closest('nav a,.pn a,.skip');if(a){e.preventDefault();try{history.replaceState(null,'',a.hash)}catch(x){}go(a.hash.slice(1))}});
+addEventListener('hashchange',()=>{const i=location.hash.slice(1);if(secs.some(s=>s.id===i))go(i)});vis();
+}</script></body></html>
