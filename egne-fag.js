@@ -234,3 +234,9 @@ const EGNE_TEGN = {
   "geografi": "M24 43a19 19 0 1 0 0-38 19 19 0 0 0 0 38z M5 24h38 M24 5c-12 11-12 27 0 38 M24 5c12 11 12 27 0 38",
   "kroppsoving": "M3 39 17 16l8 12 6-8 14 19z M35 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"
 };
+
+// Beskrivelser av Word-, PDF- og PowerPoint-filer i kolleger/. HTML-filer har beskrivelsen i <meta name="description">.
+//   "kolleger/fag/tema/filnavn.docx": "Kort forklaring"
+const BESKRIVELSER = {
+  "kolleger/norsk/arsplan/ÅP2627 Norsk.docx": "Årsplan i norsk for Vg2 elektro 2026–2027, med temaer, kompetansemål, innhold og vurdering for hver periode."
+};

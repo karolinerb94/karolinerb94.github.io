@@ -105,6 +105,7 @@ const VIS = ["norsk", "engelsk", "kroppsoving"];
 for (let i = FAG.length - 1; i >= 0; i--) if (!VIS.includes(FAG[i].id)) FAG.splice(i, 1);
 
 // Filer i kolleger/<fag>/<tema>/ vises i temaet
+const BESKRIVELSER = hent("egne-fag.js", "BESKRIVELSER");
 const tema = new Map(deler(FAG));
 for (const fil of filer("kolleger").sort()) {
   const endelse = path.posix.extname(fil).toLowerCase();
@@ -119,7 +120,7 @@ for (const fil of filer("kolleger").sort()) {
   const grunn = path.posix.basename(fil, path.posix.extname(fil));
   const tittel = (endelse === ".html" && les(fil).match(/<title>([^<]*)<\/title>/i)?.[1].trim()) || grunn.replace(/-/g, " ");
   // Beskrivelsen hentes fra <meta name="description" content="..."> i HTML-filen hvis den finnes
-  const tekst = (endelse === ".html" && les(fil).match(/<meta name="description" content="([^"]*)"/i)?.[1].trim()) || "Lagt ut av en kollega.";
+  const tekst = (endelse === ".html" && les(fil).match(/<meta name="description" content="([^"]*)"/i)?.[1].trim()) || BESKRIVELSER[fil] || "Lagt ut av en kollega.";
   const lenke = url(fil);
   del.ressurser.push({ type: TYPER[endelse], tittel, tekst, lenke });
   if (endelse === ".html") {
